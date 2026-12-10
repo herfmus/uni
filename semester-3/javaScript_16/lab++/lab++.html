@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table style="display:grid; padding: 8px;">
+        <tr>
+            <td> Кол-во нажатий </td> <td> Нравится </td> <td> Безразличных </td> <td> Не нравится </td> <td> рейтинг </td>
+        </tr>
+        <tr>
+            <td id="totCount"> 0 </td> <td id="totLike"> 0 </td> <td id="totCalm"> 0 </td> <td id="totDislike"> 0 </td> <td id="Rate"> 0.00% </td>
+        </tr>
+    </table>
+
+    <div>
+        <button id="like"> нравится </button>
+        <button id="calm", onclick="vote(0)"> безразлично </button>
+        <button id="dislike", onclick="vote(-1)"> не нравится </button>
+    </div>
+
+    <style>
+        td {
+            border: 1px solid #000000;
+            padding: 8px;
+        }
+    </style>
+</body>
+<script src="lab++.js"> </script>
+</html>
