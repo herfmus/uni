@@ -1,0 +1,2544 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java — 192 решения</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#172333;font:16px/1.6 system-ui,Segoe UI,sans-serif}header{background:#172c45;color:white;padding:40px max(24px,calc((100% - 1100px)/2))}h1{font-size:36px;line-height:1.2;margin:10px 0}header p{color:#d4e2f2;max-width:900px}.eyebrow{letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:#9ed7ef}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats span{background:#27415e;padding:8px 16px;border-radius:8px}main{max-width:1148px;margin:auto;padding:24px}.intro{padding:20px;background:white;border:1px solid #dce2ea;border-radius:12px;margin-bottom:20px}.tools{position:sticky;top:0;background:#f4f6faee;backdrop-filter:blur(10px);padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;z-index:2}input,select,button{font:inherit;padding:10px 14px;border:1px solid #b9c6d5;border-radius:7px;background:white}input{flex:1;min-width:200px}button{cursor:pointer;color:#174e70}button:hover{background:#e8f5ff}#count{font-size:14px;color:#526278;margin-bottom:14px}details{border:1px solid #dce2ea;border-radius:10px;background:white;margin:10px 0;overflow:hidden}summary{cursor:pointer;padding:17px 20px;font-weight:650}summary span{font-weight:400;color:#4c667b;margin-right:10px}.body{padding:0 20px 20px}.note{white-space:pre-line}.source{color:#607185;font-size:13px}.filebar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px;font-size:13px;overflow-wrap:anywhere}pre{background:#142335;color:#e0ebf5;padding:20px;border-radius:8px;overflow:auto;font:14px/1.65 Consolas,monospace;tab-size:2}a{color:#186895}.tag{font-size:11px;background:#e9f0f6;color:#526278;padding:2px 7px;border-radius:4px;float:right}footer{margin:32px 0;color:#5c6b7c;font-size:14px}.hidden{display:none}@media(max-width:640px){h1{font-size:28px}main{padding:14px}summary{padding:14px}.body{padding:0 14px 14px}.filebar{align-items:flex-start}pre{font-size:12px}}@media print{.tools,.filebar button{display:none}details{break-inside:auto}details>summary{display:block}details>.body{display:block}pre{white-space:pre-wrap;color:#111;background:#f3f3f3;font-size:10px}header{padding:20px}main{padding:0}}</style><header><div class="eyebrow">Учебный справочник · Java и Android</div><h1>Решения всех предоставленных заданий</h1><p>Исходный код, ответы на тесты и пояснения. Каждый номер — самостоятельное решение; совпадающие имена классов из разных задач не объединяются.</p><div class="stats"><span>Модуль 1 · 68</span><span>Модуль 2 · 83</span><span>Модуль 3 · 41</span></div></header><main><div class="intro"><strong>192 задания из 14 PDF.</strong> В материалах отсутствуют модуль 1 №1–20 и модуль 3 №17. Файлы «Модуль 1 16» и «Модуль 1 18–42» относятся к модулю 3. <p>Обычный Java-код: 114 наборов успешно скомпилированы, 123 теста пройдены. Android-проект подготовлен; сборка APK и запуск на устройстве не проверены. Для №72 и №79 модуля 2 явно отмечены недостающие данные в условии.</p><a href="java-solutions/README.md">Инструкция</a> · <a href="java-solutions/SOLUTIONS.md">Все ответы в Markdown</a> · <a href="java-solutions/android-project/README.md">Android-проект</a> · <a href="java-solutions/VALIDATION.md">Проверки</a></div><div class="tools"><select id="module" aria-label="Модуль"><option value="">Все модули</option><option value="1">Модуль 1</option><option value="2">Модуль 2</option><option value="3">Модуль 3</option></select><input id="q" placeholder="Поиск: №52, Vector2D, SurfaceView…" aria-label="Поиск"><button id="expand">Раскрыть</button><button id="collapse">Свернуть</button></div><div id="count"></div><details id="m1-21" data-module="1"><summary><span>М1 · №21</span>Склонения <small class="tag">Java</small></summary><div class="body"><p class="note">Сначала проверяем последние две цифры: 11–14 всегда требуют TORTOV.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-21/Main.java">module-1/task-21/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    long a = n % 100, b = n % 10;
+    String s =
+        (a &gt;= 11 &amp;&amp; a &lt;= 14) ? &quot;TORTOV&quot; : b == 1 ? &quot;TORT&quot; : b &gt;= 2 &amp;&amp; b &lt;= 4 ? &quot;TORTA&quot; : &quot;TORTOV&quot;;
+    System.out.println(n + &quot; &quot; + s);
+  }
+}</code></pre></div></details><details id="m1-22" data-module="1"><summary><span>М1 · №22</span>Линейное неравенство с модулем <small class="tag">Java</small></summary><div class="body"><p class="note">При A&gt;0,B=0 ответ x&lt;0.0 or x&gt;0.0; ноль исключён строгим неравенством.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-22/Main.java">module-1/task-22/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    double a = in.nextDouble(), b = in.nextDouble();
+    if (a == 0) System.out.println(b &gt; 0 ? &quot;any x&quot; : &quot;no such x&quot;);
+    else if (a &gt; 0 &amp;&amp; b &gt; 0) System.out.println(&quot;any x&quot;);
+    else if (a &lt; 0 &amp;&amp; b &lt;= 0) System.out.println(&quot;no such x&quot;);
+    else {
+      double t = Math.abs(b / a);
+      double left = t == 0 ? 0 : -t;
+      if (a &gt; 0) System.out.printf(Locale.US, &quot;x&lt;%.1f or x&gt;%.1f%n&quot;, left, t);
+      else System.out.printf(Locale.US, &quot;%.1f&lt;x&lt;%.1f%n&quot;, left, t);
+    }
+  }
+}</code></pre></div></details><details id="m1-23" data-module="1"><summary><span>М1 · №23</span>Сколько дней в месяце <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-23/Main.java">module-1/task-23/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int m = in.nextInt();
+    int[] d = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    System.out.println(m &lt; 1 || m &gt; 12 ? 0 : d[m - 1]);
+  }
+}</code></pre></div></details><details id="m1-24" data-module="1"><summary><span>М1 · №24</span>Новый год <small class="tag">Java</small></summary><div class="body"><p class="note">По примерам считаются оставшиеся дни текущего года: 31 декабря ответ 0.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-24/Main.java">module-1/task-24/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int m = in.nextInt(), day = in.nextInt();
+    int[] d = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (m &lt; 1 || m &gt; 12 || day &lt; 1 || day &gt; d[m - 1]) {
+      System.out.println(-1);
+      return;
+    }
+    int passed = day;
+    for (int i = 0; i &lt; m - 1; i++) passed += d[i];
+    System.out.println(365 - passed);
+  }
+}</code></pre></div></details><details id="m1-25" data-module="1"><summary><span>М1 · №25</span>Римская система счисления <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-25/Main.java">module-1/task-25/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] v = {100, 90, 50, 40, 10, 9, 5, 4, 1};
+    String[] s = {&quot;C&quot;, &quot;XC&quot;, &quot;L&quot;, &quot;XL&quot;, &quot;X&quot;, &quot;IX&quot;, &quot;V&quot;, &quot;IV&quot;, &quot;I&quot;};
+    StringBuilder out = new StringBuilder();
+    for (int i = 0; i &lt; v.length; i++)
+      while (n &gt;= v[i]) {
+        out.append(s[i]);
+        n -= v[i];
+      }
+    System.out.println(out);
+  }
+}</code></pre></div></details><details id="m1-26" data-module="1"><summary><span>М1 · №26</span>Максимум из трёх <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-26/Main.java">module-1/task-26/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    System.out.println(Math.max(in.nextLong(), Math.max(in.nextLong(), in.nextLong())));
+  }
+}</code></pre></div></details><details id="m1-27" data-module="1"><summary><span>М1 · №27</span>Упорядочить три числа <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-27/Main.java">module-1/task-27/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long a = in.nextLong(), b = in.nextLong(), c = in.nextLong(), t;
+    if (a &gt; b) {
+      t = a;
+      a = b;
+      b = t;
+    }
+    if (b &gt; c) {
+      t = b;
+      b = c;
+      c = t;
+    }
+    if (a &gt; b) {
+      t = a;
+      a = b;
+      b = t;
+    }
+    System.out.println(a + &quot; &quot; + b + &quot; &quot; + c);
+  }
+}</code></pre></div></details><details id="m1-28" data-module="1"><summary><span>М1 · №28</span>Тип треугольника <small class="tag">Java</small></summary><div class="body"><p class="note">Сравниваем квадрат большей стороны с суммой квадратов двух других. BigInteger исключает переполнение при неуказанной границе сторон.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-28/Main.java">module-1/task-28/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    BigInteger[] a = {in.nextBigInteger(), in.nextBigInteger(), in.nextBigInteger()};
+    Arrays.sort(a);
+    if (a[0].signum() &lt;= 0 || a[0].add(a[1]).compareTo(a[2]) &lt;= 0) System.out.println(&quot;impossible&quot;);
+    else {
+      int c = a[0].pow(2).add(a[1].pow(2)).compareTo(a[2].pow(2));
+      System.out.println(c == 0 ? &quot;right&quot; : c &gt; 0 ? &quot;acute&quot; : &quot;obtuse&quot;);
+    }
+  }
+}</code></pre></div></details><details id="m1-29" data-module="1"><summary><span>М1 · №29</span>Количество чисел <small class="tag">Java</small></summary><div class="body"><p class="note">Отрицательное завершающее число включается в количество, как в примерах.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-29/Main.java">module-1/task-29/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int count = 0;
+    long x;
+    do {
+      x = in.nextLong();
+      count++;
+    } while (x &gt;= 0);
+    System.out.println(count);
+  }
+}</code></pre></div></details><details id="m1-30" data-module="1"><summary><span>М1 · №30</span>Сумма чисел больше 10 <small class="tag">Java</small></summary><div class="body"><p class="note">Завершающее число, кратное 5, тоже включается в сумму, если оно больше 10.</p><p class="source">Источник: Модуль 1 Задачи 21-30.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-30/Main.java">module-1/task-30/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long sum = 0, x;
+    do {
+      x = in.nextLong();
+      if (x &gt; 10) sum += x;
+    } while (x % 5 != 0);
+    System.out.println(sum);
+  }
+}</code></pre></div></details><details id="m1-31" data-module="1"><summary><span>М1 · №31</span>Сумма цифр двузначных <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-31/Main.java">module-1/task-31/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long sum = 0;
+    while (in.hasNextInt()) {
+      int x = in.nextInt();
+      if (x &lt; 10 || x &gt; 99) break;
+      sum += x / 10 + x % 10;
+    }
+    System.out.println(sum);
+  }
+}</code></pre></div></details><details id="m1-32" data-module="1"><summary><span>М1 · №32</span>Частное и остаток без деления <small class="tag">Java</small></summary><div class="body"><p class="note">B&gt;0 по условию. Используется предложенный алгоритм последовательных вычитаний.</p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-32/Main.java">module-1/task-32/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long a = in.nextLong(), b = in.nextLong(), q = 0;
+    while (a &gt;= b) {
+      a -= b;
+      q++;
+    }
+    System.out.println(q + &quot; &quot; + a);
+  }
+}</code></pre></div></details><details id="m1-33" data-module="1"><summary><span>М1 · №33</span>Длина двоичного кода <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-33/Main.java">module-1/task-33/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    int c = 0;
+    do {
+      c++;
+      n /= 2;
+    } while (n &gt; 0);
+    System.out.println(c);
+  }
+}</code></pre></div></details><details id="m1-34" data-module="1"><summary><span>М1 · №34</span>Сумма чётных от 25 до N <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-34/Main.java">module-1/task-34/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong(), s = 0;
+    for (long x = 26; x &lt;= n; x += 2) s += x;
+    System.out.println(s);
+  }
+}</code></pre></div></details><details id="m1-35" data-module="1"><summary><span>М1 · №35</span>Количество цифр <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-35/Main.java">module-1/task-35/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    int c = 0;
+    do {
+      c++;
+      n /= 10;
+    } while (n &gt; 0);
+    System.out.println(c);
+  }
+}</code></pre></div></details><details id="m1-36" data-module="1"><summary><span>М1 · №36</span>Младшая нечётная цифра <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-36/Main.java">module-1/task-36/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    while (n &gt; 0) {
+      long d = n % 10;
+      if (d % 2 != 0) {
+        System.out.println(d);
+        return;
+      }
+      n /= 10;
+    }
+    System.out.println(&quot;NO&quot;);
+  }
+}</code></pre></div></details><details id="m1-37" data-module="1"><summary><span>М1 · №37</span>Наименьшая ненулевая цифра <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-37/Main.java">module-1/task-37/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    int min = 9;
+    while (n &gt; 0) {
+      int d = (int) (n % 10);
+      if (d != 0) min = Math.min(min, d);
+      n /= 10;
+    }
+    System.out.println(min);
+  }
+}</code></pre></div></details><details id="m1-38" data-module="1"><summary><span>М1 · №38</span>Простое рядом <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-38/Main.java">module-1/task-38/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong() + 1;
+    while (!prime(n)) n++;
+    System.out.println(n);
+  }
+
+  static boolean prime(long n) {
+    if (n &lt; 2) return false;
+    for (long d = 2; d &lt;= n / d; d++) if (n % d == 0) return false;
+    return true;
+  }
+}</code></pre></div></details><details id="m1-39" data-module="1"><summary><span>М1 · №39</span>Автобусная экскурсия <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-39/Main.java">module-1/task-39/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt(), crash = 0;
+    for (int i = 1; i &lt;= n; i++) if (in.nextInt() &lt;= 437 &amp;&amp; crash == 0) crash = i;
+    System.out.println(crash == 0 ? &quot;No crash&quot; : &quot;Crash &quot; + crash);
+  }
+}</code></pre></div></details><details id="m1-40" data-module="1"><summary><span>М1 · №40</span>Произведение без умножения <small class="tag">Java</small></summary><div class="body"><p class="note">Удвоения и сложения дают O(log |B|). Для исходных целых чисел результат хранится в long.</p><p class="source">Источник: Модуль 1 31-40.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-40/Main.java">module-1/task-40/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long a = in.nextLong(), b = in.nextLong(), s = 0;
+    boolean negative = b &lt; 0;
+    b = Math.abs(b);
+    while (b &gt; 0) {
+      if ((b &amp; 1) == 1) s += a;
+      a += a;
+      b &gt;&gt;= 1;
+    }
+    System.out.println(negative ? -s : s);
+  }
+}</code></pre></div></details><details id="m1-41" data-module="1"><summary><span>М1 · №41</span>Первые N чётных <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-41/Main.java">module-1/task-41/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    for (int i = 1; i &lt;= n; i++) System.out.print((i == 1 ? &quot;&quot; : &quot; &quot;) + (2 * i));
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-42" data-module="1"><summary><span>М1 · №42</span>Остатки <small class="tag">Java</small></summary><div class="body"><p class="note">В условии опечатка в ограничении c; используются положительные делители и остатки меньше делителей.</p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-42/Main.java">module-1/task-42/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long a = in.nextLong(), b = in.nextLong(), c = in.nextLong(), d = in.nextLong();
+    StringJoiner s = new StringJoiner(&quot; &quot;);
+    for (int x = 10000; x &lt;= 99999; x++) if (x % a == b &amp;&amp; x % c == d) s.add(&quot;&quot; + x);
+    System.out.println(s.length() == 0 ? &quot;-1&quot; : s);
+  }
+}</code></pre></div></details><details id="m1-43" data-module="1"><summary><span>М1 · №43</span>Сумма цифр <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-43/Main.java">module-1/task-43/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    int s = 0;
+    do {
+      s += n % 10;
+      n /= 10;
+    } while (n &gt; 0);
+    System.out.println(s);
+  }
+}</code></pre></div></details><details id="m1-44" data-module="1"><summary><span>М1 · №44</span>Одинаковые соседние цифры <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-44/Main.java">module-1/task-44/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.next();
+    boolean ok = false;
+    for (int i = 1; i &lt; s.length(); i++) if (s.charAt(i) == s.charAt(i - 1)) ok = true;
+    System.out.println(ok ? &quot;YES&quot; : &quot;NO&quot;);
+  }
+}</code></pre></div></details><details id="m1-45" data-module="1"><summary><span>М1 · №45</span>Тест на простоту <small class="tag">Java</small></summary><div class="body"><p class="note">0 и 1 не простые и не составные математически; формат задачи допускает только prime/composite, поэтому для них выводится composite.</p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-45/Main.java">module-1/task-45/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    System.out.println(prime(in.nextLong()) ? &quot;prime&quot; : &quot;composite&quot;);
+  }
+
+  static boolean prime(long n) {
+    if (n &lt; 2) return false;
+    for (long d = 2; d &lt;= n / d; d++) if (n % d == 0) return false;
+    return true;
+  }
+}</code></pre></div></details><details id="m1-46" data-module="1"><summary><span>М1 · №46</span>Быстрое возведение в степень <small class="tag">Java</small></summary><div class="body"><p class="note">Показатель имеет тип long. O(log n), Math.pow не используется.</p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-46/Main.java">module-1/task-46/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    double a = in.nextDouble(), r = 1;
+    long n = in.nextLong();
+    while (n &gt; 0) {
+      if ((n &amp; 1) == 1) r *= a;
+      n &gt;&gt;= 1;
+      if (n &gt; 0) a *= a;
+    }
+    System.out.println(r);
+  }
+}</code></pre></div></details><details id="m1-47" data-module="1"><summary><span>М1 · №47</span>Равный X <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-47/Main.java">module-1/task-47/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int x = in.nextInt();
+    for (int i = 0; i &lt; n; i++)
+      if (a[i] == x) {
+        System.out.println(i + 1);
+        return;
+      }
+    System.out.println(&quot;NO&quot;);
+  }
+}</code></pre></div></details><details id="m1-48" data-module="1"><summary><span>М1 · №48</span>Сумма чётных <small class="tag">Java</small></summary><div class="body"><p class="note">Нулевая сумма не означает отсутствие чётных чисел.</p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-48/Main.java">module-1/task-48/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    long sum = 0;
+    boolean found = false;
+    for (int x : a)
+      if (x % 2 == 0) {
+        sum += x;
+        found = true;
+      }
+    System.out.println(found ? &quot;&quot; + sum : &quot;NO&quot;);
+  }
+}</code></pre></div></details><details id="m1-49" data-module="1"><summary><span>М1 · №49</span>Среднее нечётных <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-49/Main.java">module-1/task-49/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    long sum = 0;
+    int count = 0;
+    for (int x : a)
+      if (x % 2 != 0) {
+        sum += x;
+        count++;
+      }
+    if (count == 0) System.out.println(&quot;NO&quot;);
+    else System.out.printf(Locale.US, &quot;%.2f%n&quot;, (double) sum / count);
+  }
+}</code></pre></div></details><details id="m1-50" data-module="1"><summary><span>М1 · №50</span>Последовательность <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль1 41-50.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-50/Main.java">module-1/task-50/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = 4 + 3 * i;
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot; &quot;) + a[i]);
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-51" data-module="1"><summary><span>М1 · №51</span>Разворот массива <small class="tag">Java</small></summary><div class="body"><p class="note">Элементы действительно меняются местами; дополнительного массива нет.</p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-51/Main.java">module-1/task-51/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    for (int l = 0, r = n - 1; l &lt; r; l++, r--) {
+      int t = a[l];
+      a[l] = a[r];
+      a[r] = t;
+    }
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot; &quot;) + a[i]);
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-52" data-module="1"><summary><span>М1 · №52</span>Самый популярный <small class="tag">Java</small></summary><div class="body"><p class="note">Сначала считаем все частоты, затем идём в исходном порядке. При равенстве остаётся первое значение.</p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-52/Main.java">module-1/task-52/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    Map&lt;Integer, Integer&gt; f = new HashMap&lt;&gt;();
+    for (int x : a) f.put(x, f.getOrDefault(x, 0) + 1);
+    int best = a[0];
+    for (int x : a) if (f.get(x) &gt; f.get(best)) best = x;
+    System.out.println(best);
+  }
+}</code></pre></div></details><details id="m1-53" data-module="1"><summary><span>М1 · №53</span>Отрицательные налево <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-53/Main.java">module-1/task-53/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int[] b = new int[n];
+    int k = 0;
+    for (int x : a) if (x &lt; 0) b[k++] = x;
+    for (int x : a) if (x &gt;= 0) b[k++] = x;
+    System.arraycopy(b, 0, a, 0, n);
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot; &quot;) + a[i]);
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-54" data-module="1"><summary><span>М1 · №54</span>Двоичная запись наоборот <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-54/Main.java">module-1/task-54/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong();
+    do {
+      System.out.print(n % 2);
+      n /= 2;
+    } while (n &gt; 0);
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-55" data-module="1"><summary><span>М1 · №55</span>Потерянная карточка <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-55/Main.java">module-1/task-55/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long n = in.nextLong(), sum = n * (n + 1) / 2;
+    for (int i = 0; i &lt; n - 1; i++) sum -= in.nextLong();
+    System.out.println(sum);
+  }
+}</code></pre></div></details><details id="m1-56" data-module="1"><summary><span>М1 · №56</span>Квадратные таблицы <small class="tag">Java</small></summary><div class="body"><p class="note">Совпадают элементы главной диагонали: 1+i(N+1).</p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-56/Main.java">module-1/task-56/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    for (int i = 0; i &lt; n; i++) System.out.print((i == 0 ? &quot;&quot; : &quot; &quot;) + (1 + i * (n + 1)));
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-57" data-module="1"><summary><span>М1 · №57</span>Факториал <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-57/Main.java">module-1/task-57/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    long f = 1;
+    for (int i = 2; i &lt;= n; i++) f *= i;
+    System.out.println(f);
+  }
+}</code></pre></div></details><details id="m1-58" data-module="1"><summary><span>М1 · №58</span>Двойной переворот <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-58/Main.java">module-1/task-58/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = i + 1;
+    for (int k = 0; k &lt; 2; k++) {
+      int l = in.nextInt() - 1, r = in.nextInt() - 1;
+      while (l &lt; r) {
+        int t = a[l];
+        a[l++] = a[r];
+        a[r--] = t;
+      }
+    }
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot; &quot;) + a[i]);
+    System.out.println();
+  }
+}</code></pre></div></details><details id="m1-59" data-module="1"><summary><span>М1 · №59</span>Чётные индексы <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-59/Main.java">module-1/task-59/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    StringJoiner s = new StringJoiner(&quot; &quot;);
+    for (int i = 0; i &lt; n; i += 2) s.add(&quot;&quot; + a[i]);
+    System.out.println(s);
+  }
+}</code></pre></div></details><details id="m1-60" data-module="1"><summary><span>М1 · №60</span>Чётные значения <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 51-60.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-60/Main.java">module-1/task-60/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    StringJoiner s = new StringJoiner(&quot; &quot;);
+    for (int x : a) if (x % 2 == 0) s.add(&quot;&quot; + x);
+    System.out.println(s);
+  }
+}</code></pre></div></details><details id="m1-61" data-module="1"><summary><span>М1 · №61</span>Количество положительных <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-61/Main.java">module-1/task-61/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int c = 0;
+    for (int x : a) if (x &gt; 0) c++;
+    System.out.println(c);
+  }
+}</code></pre></div></details><details id="m1-62" data-module="1"><summary><span>М1 · №62</span>Больше предыдущего <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-62/Main.java">module-1/task-62/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int c = 0;
+    for (int i = 1; i &lt; n; i++) if (a[i] &gt; a[i - 1]) c++;
+    System.out.println(c);
+  }
+}</code></pre></div></details><details id="m1-63" data-module="1"><summary><span>М1 · №63</span>Максимум массива <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-63/Main.java">module-1/task-63/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int best = a[0];
+    for (int x : a) best = Math.max(best, x);
+    System.out.println(best);
+  }
+}</code></pre></div></details><details id="m1-64" data-module="1"><summary><span>М1 · №64</span>Различные в монотонном массиве <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-64/Main.java">module-1/task-64/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[] a = new int[n];
+    for (int i = 0; i &lt; n; i++) a[i] = in.nextInt();
+    int c = n == 0 ? 0 : 1;
+    for (int i = 1; i &lt; n; i++) if (a[i] != a[i - 1]) c++;
+    System.out.println(c);
+  }
+}</code></pre></div></details><details id="m1-65" data-module="1"><summary><span>М1 · №65</span>Сумма цифр: метод <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать класс NumberDigits.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-65/NumberDigits.java">module-1/task-65/NumberDigits.java</a><button class="copy">Копировать</button></div><pre><code>public class NumberDigits {
+  public static int sumOfDigits(int n) {
+    int s = 0;
+    while (n &gt; 0) {
+      s += n % 10;
+      n /= 10;
+    }
+    return s;
+  }
+}</code></pre></div></details><details id="m1-66" data-module="1"><summary><span>М1 · №66</span>Сумма цифр кратных семи <small class="tag">Java</small></summary><div class="body"><p class="note">Просматриваются только двузначные числа.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-66/NumberDigits.java">module-1/task-66/NumberDigits.java</a><button class="copy">Копировать</button></div><pre><code>public class NumberDigits {
+  public static int sumOfSeven(int a, int b) {
+    int s = 0;
+    for (int x = 14; x &lt;= 98; x += 7) if (x &gt;= a &amp;&amp; x &lt;= b) s += x / 10 + x % 10;
+    return s;
+  }
+}</code></pre></div></details><details id="m1-67" data-module="1"><summary><span>М1 · №67</span>Сумма цифр кратна 13 <small class="tag">Java</small></summary><div class="body"><p class="note">Ноль включается: сумма его цифр 0 кратна 13. Заголовок про трёхзначные числа противоречит основному условию; решение следует условию и примеру.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-67/NumberDigits.java">module-1/task-67/NumberDigits.java</a><button class="copy">Копировать</button></div><pre><code>public class NumberDigits {
+  public static int sumOfDigits(int n) {
+    int s = 0;
+    while (n &gt; 0) {
+      s += n % 10;
+      n /= 10;
+    }
+    return s;
+  }
+
+  public static int sumOfThirteen(int n) {
+    int c = 0;
+    for (int i = 0; i &lt; n; i++) if (sumOfDigits(i) % 13 == 0) c++;
+    return c;
+  }
+}</code></pre></div></details><details id="m1-68" data-module="1"><summary><span>М1 · №68</span>Двоичные разряды дробной части <small class="tag">Java</small></summary><div class="body"><p class="note">Перед первым удвоением отбрасываем целую часть x.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-68/NumberDigits.java">module-1/task-68/NumberDigits.java</a><button class="copy">Копировать</button></div><pre><code>public class NumberDigits {
+  public static void binFraction(double x, int n) {
+    x -= Math.floor(x);
+    for (int i = 0; i &lt; n; i++) {
+      x *= 2;
+      int d = (int) x;
+      System.out.print(d);
+      x -= d;
+    }
+  }
+}</code></pre></div></details><details id="m1-69" data-module="1"><summary><span>М1 · №69</span>Среднее четырёхзначных <small class="tag">Java</small></summary><div class="body"><p class="note">Только натуральные значения 1000–9999.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-69/MyArrays.java">module-1/task-69/MyArrays.java</a><button class="copy">Копировать</button></div><pre><code>public class MyArrays {
+  public static double avgOf4Digit(int[] a) {
+    long s = 0;
+    int c = 0;
+    for (int x : a)
+      if (x &gt;= 1000 &amp;&amp; x &lt;= 9999) {
+        s += x;
+        c++;
+      }
+    return c == 0 ? -1 : (double) s / c;
+  }
+}</code></pre></div></details><details id="m1-70" data-module="1"><summary><span>М1 · №70</span>Минимум в начало <small class="tag">Java</small></summary><div class="body"><p class="note">Берём первый минимум; остальные элементы сдвигаем вправо.</p><p class="source">Источник: Модуль 1 61-70.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-70/MyArrays.java">module-1/task-70/MyArrays.java</a><button class="copy">Копировать</button></div><pre><code>public class MyArrays {
+  public static void minToBegin(int[] a) {
+    if (a.length == 0) return;
+    int k = 0;
+    for (int i = 1; i &lt; a.length; i++) if (a[i] &lt; a[k]) k = i;
+    int v = a[k];
+    for (int i = k; i &gt; 0; i--) a[i] = a[i - 1];
+    a[0] = v;
+  }
+}</code></pre></div></details><details id="m1-71" data-module="1"><summary><span>М1 · №71</span>Периметр треугольника <small class="tag">Java</small></summary><div class="body"><p class="note">Math.hypot предотвращает переполнение при возведении разностей координат в квадрат.</p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-71/Geom.java">module-1/task-71/Geom.java</a><button class="copy">Копировать</button></div><pre><code>public class Geom {
+  public static double segmentLength(int x1, int y1, int x2, int y2) {
+    return Math.hypot((double) x2 - x1, (double) y2 - y1);
+  }
+
+  public static double trianglePerimetr(int x1, int y1, int x2, int y2, int x3, int y3) {
+    return segmentLength(x1, y1, x2, y2)
+        + segmentLength(x2, y2, x3, y3)
+        + segmentLength(x3, y3, x1, y1);
+  }
+}</code></pre></div></details><details id="m1-72" data-module="1"><summary><span>М1 · №72</span>Минимум четырёх <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-72/MyMath.java">module-1/task-72/MyMath.java</a><button class="copy">Копировать</button></div><pre><code>public class MyMath {
+  public static int min(int a, int b, int c, int d) {
+    return Math.min(Math.min(a, b), Math.min(c, d));
+  }
+}</code></pre></div></details><details id="m1-73" data-module="1"><summary><span>М1 · №73</span>Поворот матрицы <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-73/Main.java">module-1/task-73/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt(), m = in.nextInt();
+    int[][] a = new int[n][m];
+    for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; m; j++) a[i][j] = in.nextInt();
+    System.out.println(m + &quot; &quot; + n);
+    for (int j = 0; j &lt; m; j++) {
+      for (int i = n - 1; i &gt;= 0; i--) System.out.print((i == n - 1 ? &quot;&quot; : &quot; &quot;) + a[i][j]);
+      System.out.println();
+    }
+  }
+}</code></pre></div></details><details id="m1-74" data-module="1"><summary><span>М1 · №74</span>Побочная диагональ <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-74/Main.java">module-1/task-74/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    for (int i = 0; i &lt; n; i++) {
+      for (int j = 0; j &lt; n; j++)
+        System.out.print((j == 0 ? &quot;&quot; : &quot; &quot;) + (i + j &lt; n - 1 ? 0 : i + j == n - 1 ? 1 : 2));
+      System.out.println();
+    }
+  }
+}</code></pre></div></details><details id="m1-75" data-module="1"><summary><span>М1 · №75</span>Симметричная матрица <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-75/Main.java">module-1/task-75/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt();
+    int[][] a = new int[n][n];
+    for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; n; j++) a[i][j] = in.nextInt();
+    boolean ok = true;
+    for (int i = 0; i &lt; n; i++) for (int j = 0; j &lt; i; j++) if (a[i][j] != a[j][i]) ok = false;
+    System.out.println(ok ? &quot;yes&quot; : &quot;no&quot;);
+  }
+}</code></pre></div></details><details id="m1-76" data-module="1"><summary><span>М1 · №76</span>Таблица умножения одним циклом <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить фрагмент вместо комментария, массив a уже объявлен. Вывода быть не должно.</p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-76/answer.txt">module-1/task-76/answer.txt</a><button class="copy">Копировать</button></div><pre><code>Scanner in = new Scanner(System.in);
+int n=in.nextInt(),m=in.nextInt();
+a=new int[n][m];
+for(int k=0;k&lt;n*m;k++) a[k/m][k%m]=(k/m)*(k%m);</code></pre></div></details><details id="m1-77" data-module="1"><summary><span>М1 · №77</span>Змейка <small class="tag">Java</small></summary><div class="body"><p class="note">Ширина %3d является минимальной; значения больше 999 требуют больше трёх знакомест, как допускает формат Java.</p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-77/Main.java">module-1/task-77/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt(), m = in.nextInt();
+    int[][] a = new int[n][m];
+    for (int i = 0; i &lt; n; i++)
+      for (int j = 0; j &lt; m; j++) a[i][j] = i * m + (i % 2 == 0 ? j : m - 1 - j);
+    for (int[] row : a) {
+      for (int x : row) System.out.printf(&quot;%3d&quot;, x);
+      System.out.println();
+    }
+  }
+}</code></pre></div></details><details id="m1-78" data-module="1"><summary><span>М1 · №78</span>Спираль <small class="tag">Java</small></summary><div class="body"><p class="note">Направления: вверх, влево, вниз, вправо. Длины участков 1,1,2,2,3,3…</p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-78/Main.java">module-1/task-78/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    int n = in.nextInt(), size = 2 * n + 1;
+    int[][] a = new int[size][size];
+    int[] dr = {-1, 0, 1, 0}, dc = {0, -1, 0, 1};
+    int r = n, c = n, v = 1, dir = 0;
+    for (int len = 1; v &lt; size * size; len++)
+      for (int twice = 0; twice &lt; 2 &amp;&amp; v &lt; size * size; twice++) {
+        for (int k = 0; k &lt; len &amp;&amp; v &lt; size * size; k++) {
+          r += dr[dir];
+          c += dc[dir];
+          a[r][c] = v++;
+        }
+        dir = (dir + 1) % 4;
+      }
+    for (int[] row : a) {
+      for (int x : row) System.out.printf(&quot;%3d&quot;, x);
+      System.out.println();
+    }
+  }
+}</code></pre></div></details><details id="m1-79" data-module="1"><summary><span>М1 · №79</span>Является ли символ цифрой <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-79/Main.java">module-1/task-79/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    char c = in.nextLine().charAt(0);
+    System.out.println(IsDigit(c) ? &quot;yes&quot; : &quot;no&quot;);
+  }
+
+  public static boolean IsDigit(char c) {
+    return c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;;
+  }
+}</code></pre></div></details><details id="m1-80" data-module="1"><summary><span>М1 · №80</span>Смена регистра <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 71-80.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-80/Main.java">module-1/task-80/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    System.out.println(changeCase(in.nextLine().charAt(0)));
+  }
+
+  public static char changeCase(char c) {
+    if (c &gt;= &#x27;a&#x27; &amp;&amp; c &lt;= &#x27;z&#x27;) return (char) (c - &#x27;a&#x27; + &#x27;A&#x27;);
+    if (c &gt;= &#x27;A&#x27; &amp;&amp; c &lt;= &#x27;Z&#x27;) return (char) (c - &#x27;A&#x27; + &#x27;a&#x27;);
+    return c;
+  }
+}</code></pre></div></details><details id="m1-81" data-module="1"><summary><span>М1 · №81</span>Количество слов <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-81/Main.java">module-1/task-81/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.nextLine().trim();
+    System.out.println(s.isEmpty() ? 0 : s.split(&quot; +&quot;).length);
+  }
+}</code></pre></div></details><details id="m1-82" data-module="1"><summary><span>М1 · №82</span>Самое длинное слово <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-82/Main.java">module-1/task-82/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String best = &quot;&quot;;
+    for (String s : in.nextLine().trim().split(&quot; +&quot;)) if (s.length() &gt; best.length()) best = s;
+    System.out.println(best);
+    System.out.println(best.length());
+  }
+}</code></pre></div></details><details id="m1-83" data-module="1"><summary><span>М1 · №83</span>Слово-палиндром <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-83/Main.java">module-1/task-83/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.nextLine();
+    System.out.println(s.equals(new StringBuilder(s).reverse().toString()) ? &quot;yes&quot; : &quot;no&quot;);
+  }
+}</code></pre></div></details><details id="m1-84" data-module="1"><summary><span>М1 · №84</span>Две одинаковые буквы <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-84/Main.java">module-1/task-84/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.nextLine();
+    Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+    for (char c : s.toCharArray())
+      if (!seen.add(c)) {
+        System.out.println(c);
+        break;
+      }
+  }
+}</code></pre></div></details><details id="m1-85" data-module="1"><summary><span>М1 · №85</span>Капитан Флинт <small class="tag">Java</small></summary><div class="body"><p class="note">Чтение до конца входного потока (EOF).</p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-85/Main.java">module-1/task-85/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    long x = 0, y = 0;
+    while (in.hasNext()) {
+      String d = in.next();
+      long n = in.nextLong();
+      switch (d) {
+        case &quot;North&quot;:
+          y += n;
+          break;
+        case &quot;South&quot;:
+          y -= n;
+          break;
+        case &quot;East&quot;:
+          x += n;
+          break;
+        case &quot;West&quot;:
+          x -= n;
+          break;
+      }
+    }
+    System.out.println(x + &quot; &quot; + y);
+  }
+}</code></pre></div></details><details id="m1-86" data-module="1"><summary><span>М1 · №86</span>Палиндром без пробелов <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-86/Main.java">module-1/task-86/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.nextLine().replace(&quot; &quot;, &quot;&quot;);
+    System.out.println(s.equals(new StringBuilder(s).reverse().toString()) ? &quot;yes&quot; : &quot;no&quot;);
+  }
+}</code></pre></div></details><details id="m1-87" data-module="1"><summary><span>М1 · №87</span>Шифр Цезаря <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-87/Main.java">module-1/task-87/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    String s = in.nextLine();
+    int k = in.nextInt();
+    StringBuilder r = new StringBuilder();
+    for (char c : s.toCharArray()) r.append((char) (&#x27;A&#x27; + (c - &#x27;A&#x27; - k + 26) % 26));
+    System.out.println(r);
+  }
+}</code></pre></div></details><details id="m1-88" data-module="1"><summary><span>М1 · №88</span>Удали повторные пробелы <small class="tag">Java</small></summary><div class="body"><p class="note">Начальные и конечные серии пробелов тоже сжимаются до одного, а не удаляются: trim() не используется.</p><p class="source">Источник: Модуль 1 81-88.pdf</p><div class="filebar"><a href="java-solutions/module-1/task-88/Main.java">module-1/task-88/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.math.*;
+import java.util.*;
+
+public class Main {
+  public static void main(String[] args) {
+    Scanner in = new Scanner(System.in).useLocale(Locale.US);
+    System.out.println(in.nextLine().replaceAll(&quot; +&quot;, &quot; &quot;));
+  }
+}</code></pre></div></details><details id="m2-1" data-module="2"><summary><span>М2 · №1</span>Системы счисления <small class="tag">Java</small></summary><div class="body"><p class="note">Использованы стандартные Integer.toBinaryString/toOctalString/toHexString: отрицательные int выводятся в дополнительном коде. Если требуется математическая запись с минусом, используются Integer.toString(x, 2/8/16). Отрицательных примеров в PDF нет, поэтому эта разница явно отмечена.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-01/Main.java">module-2/task-01/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.util.Scanner;
+
+public class Main {
+  public static void main(String[] args) {
+    int x = new Scanner(System.in).nextInt();
+    System.out.println(Integer.toBinaryString(x));
+    System.out.println(Integer.toOctalString(x));
+    System.out.println(Integer.toHexString(x));
+    System.out.println(x &gt;= Byte.MIN_VALUE &amp;&amp; x &lt;= Byte.MAX_VALUE ? &quot;YES&quot; : &quot;NO&quot;);
+    System.out.println(x &gt;= Short.MIN_VALUE &amp;&amp; x &lt;= Short.MAX_VALUE ? &quot;YES&quot; : &quot;NO&quot;);
+  }
+}</code></pre></div></details><details id="m2-2" data-module="2"><summary><span>М2 · №2</span>Обращение к членам класса <small class="tag">Теория</small></summary><div class="body"><p class="note">a — точка (.).</p><p class="source">Источник: Модуль 2 1-20.pdf</p></div></details><details id="m2-3" data-module="2"><summary><span>М2 · №3</span>Термины ООП <small class="tag">Теория</small></summary><div class="body"><p class="note">Класс — абстрактный тип данных. Полиморфизм — общий интерфейс для близких действий. Наследование — получение новых классов из существующих. Инкапсуляция — объединение данных и операций над ними с управлением доступом.</p><p class="source">Источник: Модуль 2 1-20.pdf</p></div></details><details id="m2-4" data-module="2"><summary><span>М2 · №4</span>Состав класса <small class="tag">Теория</small></summary><div class="body"><p class="note">b, d — поля и методы.</p><p class="source">Источник: Модуль 2 1-20.pdf</p></div></details><details id="m2-5" data-module="2"><summary><span>М2 · №5</span>Двоичное число <small class="tag">Теория</small></summary><div class="body"><p class="note">77 = 64 + 8 + 4 + 1.</p><p class="source">Источник: Модуль 2 1-20.pdf</p></div></details><details id="m2-6" data-module="2"><summary><span>М2 · №6</span>Иерархия реальных объектов <small class="tag">Java</small></summary><div class="body"><p class="note">Transport хранит закрытые свойства name и speed; потомки добавляют свои свойства. Метод move() полиморфный.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-06/Transport.java">module-2/task-06/Transport.java</a><button class="copy">Копировать</button></div><pre><code>abstract class Transport {
+  private final String name;
+  private double speed;
+
+  Transport(String name) {
+    this.name = name;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public double getSpeed() {
+    return speed;
+  }
+
+  public void setSpeed(double speed) {
+    if (speed &lt; 0) throw new IllegalArgumentException();
+    this.speed = speed;
+  }
+
+  public abstract String move();
+}
+
+class Car extends Transport {
+  private int seats;
+
+  Car(String n, int s) {
+    super(n);
+    seats = s;
+  }
+
+  public int getSeats() {
+    return seats;
+  }
+
+  public String move() {
+    return &quot;Едет по дороге&quot;;
+  }
+}
+
+class Boat extends Transport {
+  private double draft;
+
+  Boat(String n, double d) {
+    super(n);
+    draft = d;
+  }
+
+  public double getDraft() {
+    return draft;
+  }
+
+  public String move() {
+    return &quot;Плывёт по воде&quot;;
+  }
+}
+
+class Plane extends Transport {
+  private double altitude;
+
+  Plane(String n) {
+    super(n);
+  }
+
+  public void climb(double h) {
+    altitude = h;
+  }
+
+  public double getAltitude() {
+    return altitude;
+  }
+
+  public String move() {
+    return &quot;Летит&quot;;
+  }
+}</code></pre></div></details><details id="m2-7" data-module="2"><summary><span>М2 · №7</span>Vector2D, часть 1 <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-07/Vector2D.java">module-2/task-07/Vector2D.java</a><button class="copy">Копировать</button></div><pre><code>public class Vector2D {
+  public double vX, vY;
+
+  public Vector2D() {
+    this(1, 1);
+  }
+
+  public Vector2D(double x, double y) {
+    vX = x;
+    vY = y;
+  }
+
+  public Vector2D(Vector2D v) {
+    this(v.vX, v.vY);
+  }
+
+  public void print() {
+    System.out.printf(java.util.Locale.US, &quot;(%.2f, %.2f)%n&quot;, vX, vY);
+  }
+}</code></pre></div></details><details id="m2-8" data-module="2"><summary><span>М2 · №8</span>Vector2D, часть 2 <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-08/Vector2D.java">module-2/task-08/Vector2D.java</a><button class="copy">Копировать</button></div><pre><code>public class Vector2D {
+  public double vX, vY;
+
+  public Vector2D() {
+    this(1, 1);
+  }
+
+  public Vector2D(double x, double y) {
+    vX = x;
+    vY = y;
+  }
+
+  public Vector2D(Vector2D v) {
+    this(v.vX, v.vY);
+  }
+
+  public void print() {
+    System.out.printf(java.util.Locale.US, &quot;(%.2f, %.2f)%n&quot;, vX, vY);
+  }
+
+  public double length() {
+    return Math.hypot(vX, vY);
+  }
+
+  public void add(Vector2D v) {
+    vX += v.vX;
+    vY += v.vY;
+  }
+
+  public void sub(Vector2D v) {
+    vX -= v.vX;
+    vY -= v.vY;
+  }
+
+  public void scale(double k) {
+    vX *= k;
+    vY *= k;
+  }
+}</code></pre></div></details><details id="m2-9" data-module="2"><summary><span>М2 · №9</span>Vector2D, часть 3 <small class="tag">Java</small></summary><div class="body"><p class="note">Каждый конструктор учитывает объект ровно один раз. Нулевой вектор оставлен нулевым, поскольку его направление не определено.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-09/Vector2D.java">module-2/task-09/Vector2D.java</a><button class="copy">Копировать</button></div><pre><code>public class Vector2D {
+  public double vX, vY;
+
+  public Vector2D() {
+    this(1, 1);
+  }
+
+  public Vector2D(double x, double y) {
+    vX = x;
+    vY = y;
+    count++;
+  }
+
+  public Vector2D(Vector2D v) {
+    this(v.vX, v.vY);
+  }
+
+  public void print() {
+    System.out.printf(java.util.Locale.US, &quot;(%.2f, %.2f)%n&quot;, vX, vY);
+  }
+
+  public double length() {
+    return Math.hypot(vX, vY);
+  }
+
+  public void add(Vector2D v) {
+    vX += v.vX;
+    vY += v.vY;
+  }
+
+  public void sub(Vector2D v) {
+    vX -= v.vX;
+    vY -= v.vY;
+  }
+
+  public void scale(double k) {
+    vX *= k;
+    vY *= k;
+  }
+
+  public static int count;
+
+  public void normalized() {
+    double len = length();
+    if (len != 0) {
+      vX /= len;
+      vY /= len;
+    }
+  }
+
+  public double dotProduct(Vector2D v) {
+    return vX * v.vX + vY * v.vY;
+  }
+}</code></pre></div></details><details id="m2-10" data-module="2"><summary><span>М2 · №10</span>Счёт в банке <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-10/answer.txt">module-2/task-10/answer.txt</a><button class="copy">Копировать</button></div><pre><code>Amount amount1 = new Amount();</code></pre></div></details><details id="m2-11" data-module="2"><summary><span>М2 · №11</span>Массив дробей <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-11/answer.txt">module-2/task-11/answer.txt</a><button class="copy">Копировать</button></div><pre><code>for(int i=0;i&lt;n;i++) a[i]=new Fraction(1,i+1);</code></pre></div></details><details id="m2-12" data-module="2"><summary><span>М2 · №12</span>Время из минут <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-12/answer.txt">module-2/task-12/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public Time(int minutes) {hour=minutes/60;min=minutes%60;}</code></pre></div></details><details id="m2-13" data-module="2"><summary><span>М2 · №13</span>Графическая точка <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-13/answer.txt">module-2/task-13/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public GraphPoint(float x,float y) {super(x,y);}</code></pre></div></details><details id="m2-14" data-module="2"><summary><span>М2 · №14</span>Копирование многоугольника <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Копируются массивы, а не ссылки: поворот копии не меняет исходный многоугольник.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-14/answer.txt">module-2/task-14/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public Polygon(Polygon other) {this.x=other.x.clone();this.y=other.y.clone();}</code></pre></div></details><details id="m2-15" data-module="2"><summary><span>М2 · №15</span>День сурка <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-15/answer.txt">module-2/task-15/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public GroundhogDate() {day=2;month=&quot;Feb&quot;;}</code></pre></div></details><details id="m2-16" data-module="2"><summary><span>М2 · №16</span>Счётчик вызовов <small class="tag">Java</small></summary><div class="body"><p class="note">Общее поле static для всех объектов.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-16/MyClass.java">module-2/task-16/MyClass.java</a><button class="copy">Копировать</button></div><pre><code>class MyClass {
+  static int count;
+
+  void f() {
+    count++;
+    System.out.print(count + &quot; &quot;);
+  }
+}</code></pre></div></details><details id="m2-17" data-module="2"><summary><span>М2 · №17</span>Счётчик объектов <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-17/MyClass.java">module-2/task-17/MyClass.java</a><button class="copy">Копировать</button></div><pre><code>class MyClass {
+  private static int count;
+
+  public MyClass() {
+    count++;
+  }
+
+  public static int countObj() {
+    return count;
+  }
+}</code></pre></div></details><details id="m2-18" data-module="2"><summary><span>М2 · №18</span>Статический блок <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-18/answer.txt">module-2/task-18/answer.txt</a><button class="copy">Копировать</button></div><pre><code>static {System.out.println(&quot;Test&quot;);}</code></pre></div></details><details id="m2-19" data-module="2"><summary><span>М2 · №19</span>Вызов статического метода <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-19/answer.txt">module-2/task-19/answer.txt</a><button class="copy">Копировать</button></div><pre><code>Test.s();</code></pre></div></details><details id="m2-20" data-module="2"><summary><span>М2 · №20</span>Дублирование строки <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 1-20.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-20/answer.txt">module-2/task-20/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public static String str(String s) {return s+s;}</code></pre></div></details><details id="m2-21" data-module="2"><summary><span>М2 · №21</span>Время из секунд <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-21/answer.txt">module-2/task-21/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public Time(int seconds) {hour=seconds/3600;min=seconds/60%60;sec=seconds%60;}</code></pre></div></details><details id="m2-22" data-module="2"><summary><span>М2 · №22</span>Статические члены <small class="tag">Теория</small></summary><div class="body"><p class="note">random(), toHexString(), main(), out. Поле CONST объявлено final, но не static; rand и args — локальная переменная и параметр.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-23" data-module="2"><summary><span>М2 · №23</span>Перегрузка <small class="tag">Теория</small></summary><div class="body"><p class="note">Верно. Различаются списки типов параметров; одного различия возвращаемого типа недостаточно.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-24" data-module="2"><summary><span>М2 · №24</span>Доступ только внутри класса <small class="tag">Теория</small></summary><div class="body"><p class="note">private.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-25" data-module="2"><summary><span>М2 · №25</span>Отслеживание выполнения <small class="tag">Теория</small></summary><div class="body"><p class="note">a — логирование. Это вспомогательная техника, а не полноценная замена пошагового отладчика.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-26" data-module="2"><summary><span>М2 · №26</span>Проверка индекса <small class="tag">Теория</small></summary><div class="body"><p class="note">d — проверка утверждения по смыслу. В примере ручная проверка условия, а не ключевое слово assert; верхнюю границу индекса тоже следует проверять.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-27" data-module="2"><summary><span>М2 · №27</span>Проверка отдельной функции <small class="tag">Теория</small></summary><div class="body"><p class="note">b — модульное тестирование.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-28" data-module="2"><summary><span>М2 · №28</span>Условные точки останова <small class="tag">Теория</small></summary><div class="body"><p class="note">Ожидаемые варианты d, e — проверки утверждений и условное логирование. Они помогают обнаруживать нужное состояние; логирование само по себе выполнение не останавливает.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-29" data-module="2"><summary><span>М2 · №29</span>Вывод значения в цикле <small class="tag">Теория</small></summary><div class="body"><p class="note">c — логирование.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-30" data-module="2"><summary><span>М2 · №30</span>Жизненный цикл Activity <small class="tag">Теория</small></summary><div class="body"><p class="note">onCreate → onStart → onResume → работа → onPause → onStop → onDestroy. Это упрощённый нормальный путь: при уничтожении процесса onDestroy не гарантирован.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-31" data-module="2"><summary><span>М2 · №31</span>Структура Android-проекта <small class="tag">Теория</small></summary><div class="body"><p class="note">d — неверно: по умолчанию разметка XML и код Activity находятся в разных файлах.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-32" data-module="2"><summary><span>М2 · №32</span>XML студента <small class="tag">XML</small></summary><div class="body"><p class="note">Пример с вымышленными данными; при необходимости замените содержимое тегов.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-32/student.xml">module-2/task-32/student.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;student&gt;
+  &lt;name&gt;Иван Петров&lt;/name&gt;
+  &lt;age&gt;19&lt;/age&gt;
+  &lt;school&gt;Школа 1&lt;/school&gt;
+&lt;/student&gt;</code></pre></div></details><details id="m2-33" data-module="2"><summary><span>М2 · №33</span>Исправление XML <small class="tag">XML</small></summary><div class="body"><p class="note">Закрыт первый TextView, исправлены комментарий и закрывающий тег LinearLayout. clickFind должен быть public void clickFind(View view) в Activity.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-33/activity_main.xml">module-2/task-33/activity_main.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+ android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:orientation=&quot;vertical&quot;&gt;
+ &lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;RESULT:&quot; /&gt;
+ &lt;TextView android:id=&quot;@+id/result&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;&quot; /&gt;
+ &lt;!-- calculate button --&gt;
+ &lt;Button android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:onClick=&quot;clickFind&quot; android:text=&quot;Start&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre></div></details><details id="m2-34" data-module="2"><summary><span>М2 · №34</span>Приложение «Анкета» <small class="tag">XML</small></summary><div class="body"><p class="note">Полный экран находится в android-project. Разметка содержит три колонки; Activity — FormActivity.java.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/android-project/app/src/main/res/layout/form.xml">android-project/app/src/main/res/layout/form.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;HorizontalScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot;&gt;
+&lt;ScrollView android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;match_parent&quot;&gt;
+&lt;LinearLayout android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;horizontal&quot; android:padding=&quot;16dp&quot;&gt;
+&lt;LinearLayout android:layout_width=&quot;180dp&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Фамилия&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Имя&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Отчество&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Год рождения&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Школа&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Город&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Опыт программирования&quot;/&gt;
+&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:gravity=&quot;center_vertical&quot; android:text=&quot;Знание языков программирования&quot;/&gt;
+&lt;/LinearLayout&gt;
+&lt;LinearLayout android:layout_width=&quot;250dp&quot; android:layout_height=&quot;wrap_content&quot; android:orientation=&quot;vertical&quot;&gt;
+&lt;EditText android:id=&quot;@+id/field0&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:hint=&quot;Фамилия&quot; android:inputType=&quot;text&quot;/&gt;
+&lt;EditText android:id=&quot;@+id/field1&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:hint=&quot;Имя&quot; android:inputType=&quot;text&quot;/&gt;
+&lt;EditText android:id=&quot;@+id/field2&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:hint=&quot;Отчество&quot; android:inputType=&quot;text&quot;/&gt;
+&lt;EditText android:id=&quot;@+id/field3&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:hint=&quot;Год рождения&quot; android:inputType=&quot;number&quot;/&gt;
+&lt;EditText android:id=&quot;@+id/field4&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;56dp&quot; android:hint=&quot;Школа&quot; android:inputType=&quot;text&quot;/&gt;
+&lt;RadioGroup android:id=&quot;@+id/group0&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:orientation=&quot;vertical&quot;&gt;
+&lt;RadioButton android:id=&quot;@+id/radio0_0&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Уфа&quot;/&gt;
+&lt;RadioButton android:id=&quot;@+id/radio0_1&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Москва&quot;/&gt;
+&lt;RadioButton android:id=&quot;@+id/radio0_2&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Другой город&quot;/&gt;
+&lt;/RadioGroup&gt;
+&lt;RadioGroup android:id=&quot;@+id/group1&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:orientation=&quot;vertical&quot;&gt;
+&lt;RadioButton android:id=&quot;@+id/radio1_0&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Нет опыта&quot;/&gt;
+&lt;RadioButton android:id=&quot;@+id/radio1_1&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Меньше года&quot;/&gt;
+&lt;RadioButton android:id=&quot;@+id/radio1_2&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Год и больше&quot;/&gt;
+&lt;/RadioGroup&gt;
+&lt;LinearLayout android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;144dp&quot; android:orientation=&quot;vertical&quot;&gt;
+&lt;CheckBox android:id=&quot;@+id/lang0&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Java&quot;/&gt;
+&lt;CheckBox android:id=&quot;@+id/lang1&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;Python&quot;/&gt;
+&lt;CheckBox android:id=&quot;@+id/lang2&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;48dp&quot; android:text=&quot;C++&quot;/&gt;
+&lt;/LinearLayout&gt;
+&lt;/LinearLayout&gt;
+&lt;CalendarView android:layout_width=&quot;340dp&quot; android:layout_height=&quot;400dp&quot;/&gt;
+&lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;
+&lt;/HorizontalScrollView&gt;</code></pre></div></details><details id="m2-35" data-module="2"><summary><span>М2 · №35</span>Язык XML <small class="tag">Теория</small></summary><div class="body"><p class="note">b — универсальный язык разметки, набор элементов не предопределён.</p><p class="source">Источник: Модуль 2 21-40.pdf</p></div></details><details id="m2-36" data-module="2"><summary><span>М2 · №36</span>XML школы <small class="tag">XML</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-36/school.xml">module-2/task-36/school.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;school&gt;
+ &lt;number&gt;47&lt;/number&gt;
+ &lt;class&gt;
+  &lt;teacher name=&quot;Ivanov I.I.&quot;/&gt;
+ &lt;/class&gt;
+&lt;/school&gt;</code></pre></div></details><details id="m2-37" data-module="2"><summary><span>М2 · №37</span>Person <small class="tag">Java</small></summary><div class="body"><p class="note">Для №38–39 приведены оба класса; если Person уже есть в проверяющем шаблоне, не дублируйте его.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-37/Person.java">module-2/task-37/Person.java</a><button class="copy">Копировать</button></div><pre><code>class Person {
+  private String name;
+  private int age;
+
+  public Person(String name, int age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public int getAge() {
+    return age;
+  }
+
+  public void setAge(int age) {
+    this.age = age;
+  }
+
+  public String toString() {
+    return &quot;(&quot; + name + &quot;, &quot; + age + &quot;)&quot;;
+  }
+}</code></pre></div></details><details id="m2-38" data-module="2"><summary><span>М2 · №38</span>Employee <small class="tag">Java</small></summary><div class="body"><p class="note">Для №38–39 приведены оба класса; если Person уже есть в проверяющем шаблоне, не дублируйте его.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-38/Person.java">module-2/task-38/Person.java</a><button class="copy">Копировать</button></div><pre><code>class Person {
+  private String name;
+  private int age;
+
+  public Person(String name, int age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public int getAge() {
+    return age;
+  }
+
+  public void setAge(int age) {
+    this.age = age;
+  }
+
+  public String toString() {
+    return &quot;(&quot; + name + &quot;, &quot; + age + &quot;)&quot;;
+  }
+}
+
+class Employee extends Person {
+  private String company;
+
+  public Employee(String name, int age, String company) {
+    super(name, age);
+    this.company = company;
+  }
+
+  public String toString() {
+    return &quot;(&quot; + getName() + &quot;, &quot; + getAge() + &quot;, &quot; + company + &quot;)&quot;;
+  }
+}</code></pre></div></details><details id="m2-39" data-module="2"><summary><span>М2 · №39</span>Полиморфный work() <small class="tag">Java</small></summary><div class="body"><p class="note">Для №38–39 приведены оба класса; если Person уже есть в проверяющем шаблоне, не дублируйте его.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-39/Person.java">module-2/task-39/Person.java</a><button class="copy">Копировать</button></div><pre><code>class Person {
+  private String name;
+  private int age;
+
+  public Person(String name, int age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public int getAge() {
+    return age;
+  }
+
+  public void setAge(int age) {
+    this.age = age;
+  }
+
+  public String toString() {
+    return &quot;(&quot; + name + &quot;, &quot; + age + &quot;)&quot;;
+  }
+
+  public String work() {
+    return &quot;None&quot;;
+  }
+}
+
+class Employee extends Person {
+  private String company;
+
+  public Employee(String name, int age, String company) {
+    super(name, age);
+    this.company = company;
+  }
+
+  public String toString() {
+    return &quot;(&quot; + getName() + &quot;, &quot; + getAge() + &quot;, &quot; + company + &quot;)&quot;;
+  }
+
+  public String work() {
+    return &quot;Manager&quot;;
+  }
+}</code></pre></div></details><details id="m2-40" data-module="2"><summary><span>М2 · №40</span>Геометрические фигуры <small class="tag">Java</small></summary><div class="body"><p class="note">Возвращаем float, чтобы соответствовать примеру 3.1415927. Координаты прямоугольника — левый верхний угол; центр учитывает половины сторон.</p><p class="source">Источник: Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-40/Figure.java">module-2/task-40/Figure.java</a><button class="copy">Копировать</button></div><pre><code>interface Moveable {
+  void move(float dx, float dy);
+
+  void resize(float koeff);
+}
+
+abstract class Figure {
+  protected float x, y;
+
+  Figure(float x, float y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  public abstract float getArea();
+
+  public abstract float getPerimeter();
+}
+
+class Rectangle extends Figure implements Moveable {
+  private float height, width;
+
+  Rectangle(float x, float y, float height, float width) {
+    super(x, y);
+    this.height = height;
+    this.width = width;
+  }
+
+  public float getArea() {
+    return height * width;
+  }
+
+  public float getPerimeter() {
+    return 2 * (height + width);
+  }
+
+  public void move(float dx, float dy) {
+    x += dx;
+    y += dy;
+  }
+
+  public void resize(float k) {
+    height *= k;
+    width *= k;
+  }
+
+  public String toString() {
+    return &quot;Rectangle\nCenter: (&quot;
+        + (x + width / 2)
+        + &quot;, &quot;
+        + (y + height / 2)
+        + &quot;)\nHeight: &quot;
+        + height
+        + &quot;\nWidth: &quot;
+        + width;
+  }
+}
+
+class Circle extends Figure implements Moveable {
+  private float radius;
+
+  Circle(float x, float y, float radius) {
+    super(x, y);
+    this.radius = radius;
+  }
+
+  public float getArea() {
+    return (float) (Math.PI * radius * radius);
+  }
+
+  public float getPerimeter() {
+    return (float) (2 * Math.PI * radius);
+  }
+
+  public void move(float dx, float dy) {
+    x += dx;
+    y += dy;
+  }
+
+  public void resize(float k) {
+    radius *= k;
+  }
+
+  public String toString() {
+    return &quot;Circle\nCenter: (&quot; + x + &quot;, &quot; + y + &quot;)\nRadius: &quot; + radius;
+  }
+}</code></pre></div></details><details id="m2-41" data-module="2"><summary><span>М2 · №41</span>Pet <small class="tag">Java</small></summary><div class="body"><p class="note">Только необходимые члены родителя; уже заданные члены потомка не дублируются.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-41/Pet.java">module-2/task-41/Pet.java</a><button class="copy">Копировать</button></div><pre><code>class Pet {
+  public String name;
+
+  public void say() {}
+
+  public void move() {}
+}</code></pre></div></details><details id="m2-42" data-module="2"><summary><span>М2 · №42</span>GameChar <small class="tag">Java</small></summary><div class="body"><p class="note">Только необходимые члены родителя; уже заданные члены потомка не дублируются.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-42/GameChar.java">module-2/task-42/GameChar.java</a><button class="copy">Копировать</button></div><pre><code>class GameChar {
+  public String charname;
+
+  public void attack() {}
+
+  public void run() {}
+}</code></pre></div></details><details id="m2-43" data-module="2"><summary><span>М2 · №43</span>Text <small class="tag">Java</small></summary><div class="body"><p class="note">Только необходимые члены родителя; уже заданные члены потомка не дублируются.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-43/Text.java">module-2/task-43/Text.java</a><button class="copy">Копировать</button></div><pre><code>class Text {
+  public int length;
+
+  public void open() {}
+
+  public void read() {}
+}</code></pre></div></details><details id="m2-44" data-module="2"><summary><span>М2 · №44</span>Car <small class="tag">Java</small></summary><div class="body"><p class="note">Только необходимые члены родителя; уже заданные члены потомка не дублируются.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-44/Car.java">module-2/task-44/Car.java</a><button class="copy">Копировать</button></div><pre><code>class Car {
+  public int power;
+
+  public void drive() {}
+}</code></pre></div></details><details id="m2-45" data-module="2"><summary><span>М2 · №45</span>Mobile <small class="tag">Java</small></summary><div class="body"><p class="note">Только необходимые члены родителя; уже заданные члены потомка не дублируются.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-45/Mobile.java">module-2/task-45/Mobile.java</a><button class="copy">Копировать</button></div><pre><code>class Mobile {
+  public String brand;
+
+  public void call() {}
+}</code></pre></div></details><details id="m2-46" data-module="2"><summary><span>М2 · №46</span>Student <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-46/Student.java">module-2/task-46/Student.java</a><button class="copy">Копировать</button></div><pre><code>class Student extends Person {
+  public int course;
+
+  public void expelled() {}
+
+  public void enrolled() {}
+}</code></pre></div></details><details id="m2-47" data-module="2"><summary><span>М2 · №47</span>Notebook <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-47/Notebook.java">module-2/task-47/Notebook.java</a><button class="copy">Копировать</button></div><pre><code>class Notebook extends Computer {
+  public int battery;
+
+  public void repair() {}
+
+  public void buy() {}
+}</code></pre></div></details><details id="m2-48" data-module="2"><summary><span>М2 · №48</span>Animal <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-48/Animal.java">module-2/task-48/Animal.java</a><button class="copy">Копировать</button></div><pre><code>class Animal extends Live {
+  public void reproduction() {}
+
+  public void move() {}
+}</code></pre></div></details><details id="m2-49" data-module="2"><summary><span>М2 · №49</span>Potato <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-49/Potato.java">module-2/task-49/Potato.java</a><button class="copy">Копировать</button></div><pre><code>class Potato extends Vegetable {
+  public void harvest() {}
+
+  public void debug() {}
+}</code></pre></div></details><details id="m2-50" data-module="2"><summary><span>М2 · №50</span>Cat <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-50/Cat.java">module-2/task-50/Cat.java</a><button class="copy">Копировать</button></div><pre><code>class Cat extends Animal {
+  public String speak() {
+    return &quot;Meow&quot;;
+  }
+}</code></pre></div></details><details id="m2-51" data-module="2"><summary><span>М2 · №51</span>Circle <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-51/Circle.java">module-2/task-51/Circle.java</a><button class="copy">Копировать</button></div><pre><code>class Circle extends Figure {
+  public String draw() {
+    return &quot;draw_circle&quot;;
+  }
+}</code></pre></div></details><details id="m2-52" data-module="2"><summary><span>М2 · №52</span>Абстрактный Animal <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-52/Animal.java">module-2/task-52/Animal.java</a><button class="copy">Копировать</button></div><pre><code>abstract class Animal {
+  public abstract String speak();
+}</code></pre></div></details><details id="m2-53" data-module="2"><summary><span>М2 · №53</span>Абстрактный Figure <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-53/Figure.java">module-2/task-53/Figure.java</a><button class="copy">Копировать</button></div><pre><code>abstract class Figure {
+  public abstract String draw();
+}</code></pre></div></details><details id="m2-54" data-module="2"><summary><span>М2 · №54</span>Классы X и Y <small class="tag">Java</small></summary><div class="body"><p class="note">Метод наследуется и всегда возвращает 1.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-54/X.java">module-2/task-54/X.java</a><button class="copy">Копировать</button></div><pre><code>class X {
+  public int fun() {
+    return 1;
+  }
+}
+
+class Y extends X {}</code></pre></div></details><details id="m2-55" data-module="2"><summary><span>М2 · №55</span>Animal <small class="tag">Java</small></summary><div class="body"><p class="note"></p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-55/Animal.java">module-2/task-55/Animal.java</a><button class="copy">Копировать</button></div><pre><code>interface Animal {
+  String speak();
+}</code></pre></div></details><details id="m2-56" data-module="2"><summary><span>М2 · №56</span>Vehicle <small class="tag">Java</small></summary><div class="body"><p class="note">Поля интерфейса автоматически public static final. Численные значения не заданы в условии — выбраны примерные константы; это не изменяемые свойства объектов.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-56/Vehicle.java">module-2/task-56/Vehicle.java</a><button class="copy">Копировать</button></div><pre><code>interface Vehicle {
+  int maxVelocity = 200;
+
+  void accelerate(int speed);
+
+  void brake();
+
+  void horn();
+}</code></pre></div></details><details id="m2-57" data-module="2"><summary><span>М2 · №57</span>Message <small class="tag">Java</small></summary><div class="body"><p class="note">Поля интерфейса автоматически public static final. Численные значения не заданы в условии — выбраны примерные константы; это не изменяемые свойства объектов.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-57/Message.java">module-2/task-57/Message.java</a><button class="copy">Копировать</button></div><pre><code>interface Message {
+  int maxSize = 1048576;
+
+  void send();
+
+  void delete(int number);
+
+  String read(int number);
+}</code></pre></div></details><details id="m2-58" data-module="2"><summary><span>М2 · №58</span>Character <small class="tag">Java</small></summary><div class="body"><p class="note">Поля интерфейса автоматически public static final. Численные значения не заданы в условии — выбраны примерные константы; это не изменяемые свойства объектов.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-58/Character.java">module-2/task-58/Character.java</a><button class="copy">Копировать</button></div><pre><code>interface Character {
+  int maxDamage = 100, maxArmor = 100;
+
+  void attack(Character[] targets);
+
+  void destroy();
+}</code></pre></div></details><details id="m2-59" data-module="2"><summary><span>М2 · №59</span>Electrical <small class="tag">Java</small></summary><div class="body"><p class="note">Поля интерфейса автоматически public static final. Численные значения не заданы в условии — выбраны примерные константы; это не изменяемые свойства объектов.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-59/Electrical.java">module-2/task-59/Electrical.java</a><button class="copy">Копировать</button></div><pre><code>interface Electrical {
+  int maxVoltage = 220, maxPower = 2000;
+
+  void on();
+
+  void off();
+}</code></pre></div></details><details id="m2-60" data-module="2"><summary><span>М2 · №60</span>Liveable <small class="tag">Java</small></summary><div class="body"><p class="note">Поля интерфейса автоматически public static final. Численные значения не заданы в условии — выбраны примерные константы; это не изменяемые свойства объектов.</p><p class="source">Источник: Модуль 2 41-60.pdf; дубликат в Модуль 2 21-40.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-60/Liveable.java">module-2/task-60/Liveable.java</a><button class="copy">Копировать</button></div><pre><code>interface Liveable {
+  boolean isLive = true;
+
+  String breathe();
+
+  String reproduction();
+
+  String feed(Liveable[] organisms);
+}</code></pre></div></details><details id="m2-61" data-module="2"><summary><span>М2 · №61</span>MyClass <small class="tag">Java</small></summary><div class="body"><p class="note">Support.java содержит интерфейс из условия.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-61/MyClass.java">module-2/task-61/MyClass.java</a><button class="copy">Копировать</button></div><pre><code>class MyClass implements Runnable {
+  public boolean running;
+
+  public void run() {}
+
+  public void start() {
+    running = true;
+  }
+
+  public void stop() {
+    running = false;
+  }
+}</code></pre></div></details><details id="m2-62" data-module="2"><summary><span>М2 · №62</span>MyInteger <small class="tag">Java</small></summary><div class="body"><p class="note">Support.java содержит интерфейс из условия.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-62/MyInteger.java">module-2/task-62/MyInteger.java</a><button class="copy">Копировать</button></div><pre><code>class MyInteger implements Numerical {
+  public boolean big;
+
+  public void set(Number number) {}
+
+  public void clear() {}
+}</code></pre></div></details><details id="m2-63" data-module="2"><summary><span>М2 · №63</span>MyKnow <small class="tag">Java</small></summary><div class="body"><p class="note">Класс abstract, поскольку один метод интерфейса намеренно не реализован.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-63/MyKnow.java">module-2/task-63/MyKnow.java</a><button class="copy">Копировать</button></div><pre><code>abstract class MyKnow implements Unknowable {
+  public String name;
+
+  public void delete() {}
+
+  public void print() {}
+}</code></pre></div></details><details id="m2-64" data-module="2"><summary><span>М2 · №64</span>Artillery <small class="tag">Java</small></summary><div class="body"><p class="note">Класс abstract, поскольку один метод интерфейса намеренно не реализован.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-64/Artillery.java">module-2/task-64/Artillery.java</a><button class="copy">Копировать</button></div><pre><code>abstract class Artillery implements Weapon {
+  public int damage;
+
+  public void arm() {}
+
+  public void move() {}
+}</code></pre></div></details><details id="m2-65" data-module="2"><summary><span>М2 · №65</span>Employee <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-65/Employee.java">module-2/task-65/Employee.java</a><button class="copy">Копировать</button></div><pre><code>class Employee extends Person {
+  public String company;
+
+  public void work() {}
+
+  public void relax() {}
+}</code></pre></div></details><details id="m2-66" data-module="2"><summary><span>М2 · №66</span>Dog <small class="tag">Java</small></summary><div class="body"><p class="note">Сдавать только класс из основного файла. Support.java повторяет предоставленный в условии тип для локальной компиляции.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-66/Dog.java">module-2/task-66/Dog.java</a><button class="copy">Копировать</button></div><pre><code>class Dog extends Animal {
+  public String eat() {
+    return &quot;Bone&quot;;
+  }
+}</code></pre></div></details><details id="m2-67" data-module="2"><summary><span>М2 · №67</span>MyClass <small class="tag">Java</small></summary><div class="body"><p class="note">Support.java содержит интерфейс из условия.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-67/MyClass.java">module-2/task-67/MyClass.java</a><button class="copy">Копировать</button></div><pre><code>class MyClass implements Drawable {
+  public boolean drawing;
+
+  public void draw() {}
+
+  public void start() {
+    drawing = true;
+  }
+
+  public void stop() {
+    drawing = false;
+  }
+}</code></pre></div></details><details id="m2-68" data-module="2"><summary><span>М2 · №68</span>Запрет наследования <small class="tag">Теория</small></summary><div class="body"><p class="note">final (например, final class A {}).</p><p class="source">Источник: Модуль 2 61-83.pdf</p></div></details><details id="m2-69" data-module="2"><summary><span>М2 · №69</span>Открыть SecondActivity <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить указанный фрагмент в шаблон из условия.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-69/answer.txt">module-2/task-69/answer.txt</a><button class="copy">Копировать</button></div><pre><code>View.OnClickListener listener = new View.OnClickListener() {
+ @Override public void onClick(View v) {
+  Intent i = new Intent(FirstActivity.this, SecondActivity.class);
+  startActivity(i);
+ }
+};</code></pre></div></details><details id="m2-70" data-module="2"><summary><span>М2 · №70</span>Результат авторизации <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Пропуски: onActivityResult, data, getStringExtra, data, getStringExtra. LOGIN_REQUEST — тот же код, который передан в startActivityForResult (объявить в Activity). Показ пароля воспроизводит учебное условие; в реальном приложении его не выводят.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-70/answer.txt">module-2/task-70/answer.txt</a><button class="copy">Копировать</button></div><pre><code>@Override public void onActivityResult(int requestCode,int resultCode,Intent data) {
+ super.onActivityResult(requestCode,resultCode,data);
+ if(requestCode!=LOGIN_REQUEST || resultCode!=RESULT_OK || data==null)return;
+ String login=data.getStringExtra(&quot;LOGIN&quot;);
+ String password=data.getStringExtra(&quot;PASSWORD&quot;);
+ Toast.makeText(MainActivity.this,login+&quot;:&quot;+password,Toast.LENGTH_SHORT).show();
+}</code></pre></div></details><details id="m2-71" data-module="2"><summary><span>М2 · №71</span>Выбор изображения <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Пропуски: Intent, Intent, startActivityForResult. Оставлен API исходного учебного задания.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-71/answer.txt">module-2/task-71/answer.txt</a><button class="copy">Копировать</button></div><pre><code>View.OnClickListener listener = new View.OnClickListener() {
+ @Override public void onClick(View v) {
+  Intent galleryIntent = new Intent(Intent.ACTION_PICK,android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+  startActivityForResult(galleryIntent,0);
+ }
+};</code></pre></div></details><details id="m2-72" data-module="2"><summary><span>М2 · №72</span>Пифагорова тройка <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">В PDF типы T1,T2,T3 нигде не определены, поэтому исходный класс сам по себе не компилируется. Решение предполагает int/Integer. В Support-варианте для проверки следует заменить T1,T2,T3 на int. Стороны положительные, гипотенуза может стоять в любой позиции; long исключает переполнение для int.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-72/answer.txt">module-2/task-72/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public boolean check(ThreeIntegers three) {
+ long[] a={three.t1,three.t2,three.t3};
+ java.util.Arrays.sort(a);
+ return a[0]&gt;0 &amp;&amp; a[0]*a[0]+a[1]*a[1]==a[2]*a[2];
+}</code></pre></div></details><details id="m2-73" data-module="2"><summary><span>М2 · №73</span>Rectangle <small class="tag">Java</small></summary><div class="body"><p class="note">Результаты long уменьшают риск переполнения целых сторон.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-73/Rectangle.java">module-2/task-73/Rectangle.java</a><button class="copy">Копировать</button></div><pre><code>class Rectangle {
+  private final int a, b;
+
+  public Rectangle(int a, int b) {
+    this.a = a;
+    this.b = b;
+  }
+
+  public long getP() {
+    return 2L * (a + (long) b);
+  }
+
+  public long getS() {
+    return (long) a * b;
+  }
+}</code></pre></div></details><details id="m2-74" data-module="2"><summary><span>М2 · №74</span>SQEquation <small class="tag">Java</small></summary><div class="body"><p class="note">Расчёт в long; как и любой фиксированный целый тип, он имеет конечный диапазон.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-74/SQEquation.java">module-2/task-74/SQEquation.java</a><button class="copy">Копировать</button></div><pre><code>class SQEquation {
+  private final int a, b, c;
+
+  public SQEquation(int a, int b, int c) {
+    this.a = a;
+    this.b = b;
+    this.c = c;
+  }
+
+  public long val(int x) {
+    return ((long) a * x + b) * x + c;
+  }
+}</code></pre></div></details><details id="m2-75" data-module="2"><summary><span>М2 · №75</span>Композиция A и B <small class="tag">Java</small></summary><div class="body"><p class="note">Конструкторы печатают строки без переноса. A хранит ссылку на B.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-75/A.java">module-2/task-75/A.java</a><button class="copy">Копировать</button></div><pre><code>class B {
+  B() {
+    System.out.print(&quot;B&quot;);
+  }
+
+  B(int x) {
+    System.out.print(&quot;Bi&quot;);
+  }
+}
+
+class A {
+  private B b;
+
+  A(B b) {
+    this.b = b;
+    System.out.print(&quot;Ab&quot;);
+  }
+
+  A() {
+    System.out.print(&quot;A&quot;);
+    b = new B();
+    System.out.print(&quot;B&quot;);
+  }
+
+  A(int x) {
+    b = new B(x);
+    System.out.print(&quot;Ai&quot;);
+  }
+}</code></pre></div></details><details id="m2-76" data-module="2"><summary><span>М2 · №76</span>Printer <small class="tag">Java</small></summary><div class="body"><p class="note">Четыре перегрузки: int, double, int[], double[]. Элементы массивов разделены запятыми без пробелов.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-76/Printer.java">module-2/task-76/Printer.java</a><button class="copy">Копировать</button></div><pre><code>class Printer {
+  public static void print(int x) {
+    System.out.println(x);
+  }
+
+  public static void print(double x) {
+    System.out.println(x);
+  }
+
+  public static void print(int[] a) {
+    System.out.print(&quot;[&quot;);
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot;,&quot;) + a[i]);
+    System.out.println(&quot;]&quot;);
+  }
+
+  public static void print(double[] a) {
+    System.out.print(&quot;[&quot;);
+    for (int i = 0; i &lt; a.length; i++) System.out.print((i == 0 ? &quot;&quot; : &quot;,&quot;) + a[i]);
+    System.out.println(&quot;]&quot;);
+  }
+}</code></pre></div></details><details id="m2-77" data-module="2"><summary><span>М2 · №77</span>Статический блок <small class="tag">Java</small></summary><div class="body"><p class="note">Блок выполняется один раз при инициализации класса.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-77/A.java">module-2/task-77/A.java</a><button class="copy">Копировать</button></div><pre><code>class A {
+  public static int a;
+
+  static {
+    System.out.println(&quot;Hello world!&quot;);
+  }
+}</code></pre></div></details><details id="m2-78" data-module="2"><summary><span>М2 · №78</span>Нарушение кэша площади <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Изменяем доступное в пакете поле w: ширина × высота равна 12, а кэшированная площадь остаётся 6.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-78/answer.txt">module-2/task-78/answer.txt</a><button class="copy">Копировать</button></div><pre><code>Rect rect = new Rect(2,3);
+rect.w = 4;</code></pre></div></details><details id="m2-79" data-module="2"><summary><span>М2 · №79</span>Доступ к protected <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Условие неполное: пакет Secret не назван. Вместо example необходимо поставить его настоящее имя. Без import/package используется полное имя суперкласса. Через объект наследника protected-метод доступен; new example.Secret().getSecret() из другого пакета недопустим.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-79/answer.txt">module-2/task-79/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public class Main extends example.Secret {
+ public static void main(String[] args) {new Main().getSecret();}
+}</code></pre></div></details><details id="m2-80" data-module="2"><summary><span>М2 · №80</span>Alphabet <small class="tag">Java</small></summary><div class="body"><p class="note">Сеттер вычитает прежнее значение из суммы и добавляет новое, поэтому повторное присваивание считается правильно.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-80/Alphabet.java">module-2/task-80/Alphabet.java</a><button class="copy">Копировать</button></div><pre><code>class Alphabet {
+  private int a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z, sum;
+
+  public int getSum() {
+    return sum;
+  }
+
+  public void setA(int value) {
+    sum += value - a;
+    a = value;
+  }
+
+  public void setB(int value) {
+    sum += value - b;
+    b = value;
+  }
+
+  public void setC(int value) {
+    sum += value - c;
+    c = value;
+  }
+
+  public void setD(int value) {
+    sum += value - d;
+    d = value;
+  }
+
+  public void setE(int value) {
+    sum += value - e;
+    e = value;
+  }
+
+  public void setF(int value) {
+    sum += value - f;
+    f = value;
+  }
+
+  public void setG(int value) {
+    sum += value - g;
+    g = value;
+  }
+
+  public void setH(int value) {
+    sum += value - h;
+    h = value;
+  }
+
+  public void setI(int value) {
+    sum += value - i;
+    i = value;
+  }
+
+  public void setJ(int value) {
+    sum += value - j;
+    j = value;
+  }
+
+  public void setK(int value) {
+    sum += value - k;
+    k = value;
+  }
+
+  public void setL(int value) {
+    sum += value - l;
+    l = value;
+  }
+
+  public void setM(int value) {
+    sum += value - m;
+    m = value;
+  }
+
+  public void setN(int value) {
+    sum += value - n;
+    n = value;
+  }
+
+  public void setO(int value) {
+    sum += value - o;
+    o = value;
+  }
+
+  public void setP(int value) {
+    sum += value - p;
+    p = value;
+  }
+
+  public void setQ(int value) {
+    sum += value - q;
+    q = value;
+  }
+
+  public void setR(int value) {
+    sum += value - r;
+    r = value;
+  }
+
+  public void setS(int value) {
+    sum += value - s;
+    s = value;
+  }
+
+  public void setT(int value) {
+    sum += value - t;
+    t = value;
+  }
+
+  public void setU(int value) {
+    sum += value - u;
+    u = value;
+  }
+
+  public void setV(int value) {
+    sum += value - v;
+    v = value;
+  }
+
+  public void setW(int value) {
+    sum += value - w;
+    w = value;
+  }
+
+  public void setX(int value) {
+    sum += value - x;
+    x = value;
+  }
+
+  public void setY(int value) {
+    sum += value - y;
+    y = value;
+  }
+
+  public void setZ(int value) {
+    sum += value - z;
+    z = value;
+  }
+}</code></pre></div></details><details id="m2-81" data-module="2"><summary><span>М2 · №81</span>Кнопка STOP <small class="tag">XML</small></summary><div class="body"><p class="note">В корневом элементе добавлено пространство имён android.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-81/button.xml">module-2/task-81/button.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;Button xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+ android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot;
+ android:text=&quot;STOP&quot; android:background=&quot;#ff0000&quot; /&gt;</code></pre></div></details><details id="m2-82" data-module="2"><summary><span>М2 · №82</span>Строковые ресурсы <small class="tag">XML</small></summary><div class="body"><p class="note">На рисунке центральная кнопка BUTTON2; над ней BUTTON1, под ней BUTTON3.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-82/strings.xml">module-2/task-82/strings.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;resources&gt;
+ &lt;string name=&quot;app_name&quot;&gt;Test&lt;/string&gt;
+ &lt;string name=&quot;x&quot;&gt;BUTTON2&lt;/string&gt;
+ &lt;string name=&quot;y&quot;&gt;BUTTON1&lt;/string&gt;
+ &lt;string name=&quot;z&quot;&gt;BUTTON3&lt;/string&gt;
+&lt;/resources&gt;</code></pre></div></details><details id="m2-83" data-module="2"><summary><span>М2 · №83</span>Макет с флажками <small class="tag">XML</small></summary><div class="body"><p class="note">Корневой LinearLayout горизонтальный; колонка флажков вертикальная. EditText занимает оставшуюся ширину и всю высоту.</p><p class="source">Источник: Модуль 2 61-83.pdf</p><div class="filebar"><a href="java-solutions/module-2/task-83/activity_main.xml">module-2/task-83/activity_main.xml</a><button class="copy">Копировать</button></div><pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+ android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot;
+ android:orientation=&quot;horizontal&quot; android:background=&quot;#E0E0E0&quot;&gt;
+ &lt;LinearLayout android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot;
+  android:orientation=&quot;vertical&quot; android:padding=&quot;10dp&quot;&gt;
+  &lt;CheckBox android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Bold&quot; /&gt;
+  &lt;CheckBox android:layout_width=&quot;wrap_content&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Italic&quot; /&gt;
+ &lt;/LinearLayout&gt;
+ &lt;EditText android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot;
+  android:background=&quot;#A0F0F0&quot; android:text=&quot;EditText&quot; android:gravity=&quot;center&quot; /&gt;
+&lt;/LinearLayout&gt;</code></pre></div></details><details id="m3-1" data-module="3"><summary><span>М3 · №1</span>Посимвольное сравнение файлов и URL <small class="tag">Java</small></summary><div class="body"><p class="note">Запуск: java Main first.txt second.txt [лимит]. Можно передать http/https URL. Чтение UTF-8; сравнение по Unicode-кодовым точкам, позиция с 1. Вставка сдвигает последующие позиции: это посимвольное сравнение, а не алгоритм diff. Печатаются первые 100 отличий по умолчанию и их общее число.</p><p class="source">Источник: Модуль 3 1-15.pdf</p><div class="filebar"><a href="java-solutions/module-3/task-01/Main.java">module-3/task-01/Main.java</a><button class="copy">Копировать</button></div><pre><code>import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+
+public class Main {
+  static Reader open(String source) throws IOException {
+    if (source.startsWith(&quot;https://&quot;) || source.startsWith(&quot;http://&quot;)) {
+      URLConnection c = URI.create(source).toURL().openConnection();
+      c.setConnectTimeout(10000);
+      c.setReadTimeout(10000);
+      return new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8));
+    }
+    return Files.newBufferedReader(Paths.get(source), StandardCharsets.UTF_8);
+  }
+
+  static int point(PushbackReader r) throws IOException {
+    int x = r.read();
+    if (x &lt; 0) return -1;
+    if (Character.isHighSurrogate((char) x)) {
+      int y = r.read();
+      if (y &gt;= 0 &amp;&amp; Character.isLowSurrogate((char) y))
+        return Character.toCodePoint((char) x, (char) y);
+      if (y &gt;= 0) r.unread(y);
+    }
+    return x;
+  }
+
+  static String show(int cp) {
+    return cp &lt; 0 ? &quot;&lt;EOF&gt;&quot; : String.format(&quot;U+%04X&quot;, cp);
+  }
+
+  public static void main(String[] args) throws IOException {
+    if (args.length &lt; 2) {
+      System.out.println(&quot;Usage: java Main first second [limit]&quot;);
+      return;
+    }
+    int limit = args.length &gt; 2 ? Math.max(0, Integer.parseInt(args[2])) : 100;
+    long pos = 0, count = 0;
+    try (PushbackReader a = new PushbackReader(open(args[0]), 1);
+        PushbackReader b = new PushbackReader(open(args[1]), 1)) {
+      while (true) {
+        int x = point(a), y = point(b);
+        if (x &lt; 0 &amp;&amp; y &lt; 0) break;
+        pos++;
+        if (x != y) {
+          count++;
+          if (count &lt;= limit) System.out.println(pos + &quot;: &quot; + show(x) + &quot; != &quot; + show(y));
+        }
+      }
+    }
+    System.out.println(&quot;Differences: &quot; + count);
+  }
+}</code></pre></div></details><details id="m3-2" data-module="3"><summary><span>М3 · №2</span>Загрузка изображения <small class="tag">Android</small></summary><div class="body"><p class="note">Полная Activity в android-project; INTERNET объявлен в манифесте. Введите HTTPS URL, загрузка выполняется в ExecutorService.</p><p class="source">Источник: Модуль 3 1-15.pdf</p><div class="filebar"><a href="java-solutions/android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/ImageActivity.java">android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/ImageActivity.java</a><button class="copy">Копировать</button></div><pre><code>package ru.samsung.itschool.mdev.funnybirds;
+
+import android.app.Activity;
+import android.graphics.*;
+import android.os.Bundle;
+import android.widget.*;
+import java.io.*;
+import java.net.*;
+import java.util.concurrent.*;
+
+public class ImageActivity extends Activity {
+  private final ExecutorService worker = Executors.newSingleThreadExecutor();
+  private volatile boolean closed;
+
+  @Override
+  public void onCreate(Bundle b) {
+    super.onCreate(b);
+    LinearLayout l = new LinearLayout(this);
+    l.setOrientation(1);
+    l.setPadding(16, 40, 16, 16);
+    EditText url = new EditText(this);
+    url.setHint(&quot;https://... — адрес изображения&quot;);
+    url.setSingleLine(true);
+    l.addView(url);
+    Button load = new Button(this);
+    load.setText(&quot;Загрузить&quot;);
+    l.addView(load);
+    TextView status = new TextView(this);
+    l.addView(status);
+    ImageView image = new ImageView(this);
+    image.setAdjustViewBounds(true);
+    l.addView(image, new LinearLayout.LayoutParams(-1, 0, 1));
+    setContentView(l);
+    load.setOnClickListener(
+        v -&gt; {
+          String address = url.getText().toString().trim();
+          load.setEnabled(false);
+          status.setText(&quot;Загрузка…&quot;);
+          worker.execute(
+              () -&gt; {
+                HttpURLConnection c = null;
+                try {
+                  URL u = new URL(address);
+                  if (!&quot;https&quot;.equalsIgnoreCase(u.getProtocol()))
+                    throw new IOException(&quot;Используйте HTTPS&quot;);
+                  c = (HttpURLConnection) u.openConnection();
+                  c.setConnectTimeout(10000);
+                  c.setReadTimeout(10000);
+                  byte[] data;
+                  try (InputStream in = c.getInputStream();
+                      ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                    byte[] buf = new byte[8192];
+                    int count;
+                    while ((count = in.read(buf)) != -1) {
+                      if (out.size() + count &gt; 10 * 1024 * 1024)
+                        throw new IOException(&quot;Файл больше 10 МБ&quot;);
+                      out.write(buf, 0, count);
+                    }
+                    data = out.toByteArray();
+                  }
+                  BitmapFactory.Options options = new BitmapFactory.Options();
+                  options.inJustDecodeBounds = true;
+                  BitmapFactory.decodeByteArray(data, 0, data.length, options);
+                  if (options.outWidth &lt;= 0 || options.outHeight &lt;= 0)
+                    throw new IOException(&quot;Не удалось прочитать изображение&quot;);
+                  options.inSampleSize = 1;
+                  while (options.outWidth / options.inSampleSize &gt; 2048
+                      || options.outHeight / options.inSampleSize &gt; 2048) options.inSampleSize *= 2;
+                  options.inJustDecodeBounds = false;
+                  Bitmap bitmap = BitmapFactory.decodeByteArray(data, 0, data.length, options);
+                  if (bitmap == null) throw new IOException(&quot;Ошибка декодирования&quot;);
+                  runOnUiThread(
+                      () -&gt; {
+                        if (!closed) {
+                          image.setImageBitmap(bitmap);
+                          status.setText(&quot;Готово&quot;);
+                          load.setEnabled(true);
+                        }
+                      });
+                } catch (Exception ex) {
+                  runOnUiThread(
+                      () -&gt; {
+                        if (!closed) {
+                          status.setText(&quot;Ошибка: &quot; + ex.getMessage());
+                          load.setEnabled(true);
+                        }
+                      });
+                } finally {
+                  if (c != null) c.disconnect();
+                }
+              });
+        });
+  }
+
+  @Override
+  protected void onDestroy() {
+    closed = true;
+    worker.shutdownNow();
+    super.onDestroy();
+  }
+}</code></pre></div></details><details id="m3-3" data-module="3"><summary><span>М3 · №3</span>Android Service <small class="tag">Теория</small></summary><div class="body"><p class="note">Первый вариант: компонент без пользовательского интерфейса для длительных операций. Service по умолчанию исполняет callbacks в главном потоке, отдельный рабочий поток автоматически не создаёт.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-4" data-module="3"><summary><span>М3 · №4</span>START_NOT_STICKY <small class="tag">Теория</small></summary><div class="body"><p class="note">b — после уничтожения процесса система не пересоздаёт сервис только ради его продолжения, если нет ожидающих команд. Это не запрещает новый явный запуск.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-5" data-module="3"><summary><span>М3 · №5</span>Повторные вызовы сервиса <small class="tag">Теория</small></summary><div class="body"><p class="note">Ожидаемый ответ a — onStartCommand() может многократно вызываться у одного работающего экземпляра. onCreate/onDestroy относятся к созданию/завершению экземпляра; onBind обычно возвращает кэшируемый IBinder. При новых циклах привязки возможны дополнительные нюансы, поэтому вопрос без контекста упрощён.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-6" data-module="3"><summary><span>М3 · №6</span>Service и AsyncTask <small class="tag">Теория</small></summary><div class="body"><p class="note">Ожидается третий вариант: AsyncTask в типичном учебном примере связан с Activity, сервис имеет отдельный жизненный цикл. Строго говоря, AsyncTask сам по себе не обязан хранить Activity, а doInBackground работает в фоновом потоке. AsyncTask устарел; для нового кода подходит ExecutorService.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-7" data-module="3"><summary><span>М3 · №7</span>Музыка при падении освещения <small class="tag">Android</small></summary><div class="body"><p class="note">Полный проект содержит LightActivity, сервис и звуковую дорожку. Работает, пока открыт экран; датчик ниже 10 люкс включает музыку, выше 20 останавливает.</p><p class="source">Источник: Модуль 3 1-15.pdf</p><div class="filebar"><a href="java-solutions/android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/LightMusicService.java">android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/LightMusicService.java</a><button class="copy">Копировать</button></div><pre><code>package ru.samsung.itschool.mdev.funnybirds;
+
+import android.app.Service;
+import android.content.Intent;
+import android.hardware.*;
+import android.media.MediaPlayer;
+import android.os.*;
+
+public class LightMusicService extends Service implements SensorEventListener {
+  private SensorManager manager;
+  private MediaPlayer player;
+  private final IBinder binder = new Binder();
+
+  @Override
+  public void onCreate() {
+    super.onCreate();
+    manager = (SensorManager) getSystemService(SENSOR_SERVICE);
+    Sensor light = manager.getDefaultSensor(Sensor.TYPE_LIGHT);
+    player = MediaPlayer.create(this, R.raw.mystic);
+    if (player != null) player.setLooping(true);
+    if (light != null) manager.registerListener(this, light, SensorManager.SENSOR_DELAY_NORMAL);
+  }
+
+  @Override
+  public IBinder onBind(Intent intent) {
+    return binder;
+  }
+
+  @Override
+  public void onSensorChanged(SensorEvent event) {
+    if (player == null) return;
+    float lux = event.values[0];
+    if (lux &lt; 10 &amp;&amp; !player.isPlaying()) player.start();
+    else if (lux &gt; 20 &amp;&amp; player.isPlaying()) {
+      player.pause();
+      player.seekTo(0);
+    }
+  }
+
+  @Override
+  public void onAccuracyChanged(Sensor s, int accuracy) {}
+
+  @Override
+  public void onDestroy() {
+    manager.unregisterListener(this);
+    if (player != null) {
+      player.release();
+      player = null;
+    }
+    super.onDestroy();
+  }
+}</code></pre></div></details><details id="m3-8" data-module="3"><summary><span>М3 · №8</span>Уничтожение фрагмента <small class="tag">Теория</small></summary><div class="body"><p class="note">Четвёртый вариант — фрагмент будет уничтожен вместе с Activity в обычном сценарии. Исторические retained-фрагменты при смене конфигурации являются исключением.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-9" data-module="3"><summary><span>М3 · №9</span>Activity и Fragment <small class="tag">Теория</small></summary><div class="body"><p class="note">Все перечисленное (в обычной модели UI-фрагментов).</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-10" data-module="3"><summary><span>М3 · №10</span>Поиск фрагмента <small class="tag">Теория</small></summary><div class="body"><p class="note">Четвёртый вариант. Вызывается метод экземпляра менеджера: getFragmentManager().findFragmentById(R.id.frag_id), либо getSupportFragmentManager() для AndroidX.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-11" data-module="3"><summary><span>М3 · №11</span>Круг или окружность <small class="tag">Теория</small></summary><div class="body"><p class="note">e — один видимый синий круг радиуса 80: концентрические залитые круги перекрывают друг друга.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-12" data-module="3"><summary><span>М3 · №12</span>Прямоугольники <small class="tag">Теория</small></summary><div class="body"><p class="note">e — рисунок A. При i=1 ширина нулевая; видимы только три ступени для i=2,3,4.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-13" data-module="3"><summary><span>М3 · №13</span>Круг в прямоугольнике <small class="tag">Теория</small></summary><div class="body"><p class="note">c — жёлтый круг в верхней левой части зелёного прямоугольника.</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-14" data-module="3"><summary><span>М3 · №14</span>Окружность в квадрате <small class="tag">Теория</small></summary><div class="body"><p class="note">d — красная окружность в центре синего квадрата (его стороны 400 × 400).</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-15" data-module="3"><summary><span>М3 · №15</span>Получение Canvas <small class="tag">Теория</small></summary><div class="body"><p class="note">c — holder.lockCanvas(); после рисования — holder.unlockCanvasAndPost(canvas).</p><p class="source">Источник: Модуль 3 1-15.pdf</p></div></details><details id="m3-16" data-module="3"><summary><span>М3 · №16</span>Расширенный FunnyBirds <small class="tag">Android</small></summary><div class="body"><p class="note">Полная реализация бонусов, трёх противников, уровней, окончания игры и паузы. Правила, запуск и связь с исходным проектом описаны в android-project/README.md.</p><p class="source">Источник: Модуль 1 16.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/GameView.java">android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/GameView.java</a><button class="copy">Копировать</button></div><pre><code>package ru.samsung.itschool.mdev.funnybirds;
+
+import android.content.Context;
+import android.graphics.*;
+import android.os.SystemClock;
+import android.view.*;
+import java.util.*;
+
+public class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable {
+  private final Object state = new Object();
+  private volatile boolean running;
+  private Thread thread;
+  private boolean paused, hostPaused, gameOver, initialized;
+  private int points, level = 1, width, height;
+  private Sprite player, bonus;
+  private final ArrayList&lt;Sprite&gt; enemies = new ArrayList&lt;&gt;();
+  private final Random random = new Random();
+  private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+  public GameView(Context context) {
+    super(context);
+    getHolder().addCallback(this);
+    setFocusable(true);
+  }
+
+  private Sprite bird(int resource, boolean enemy) {
+    Bitmap b = BitmapFactory.decodeResource(getResources(), resource);
+    int w = b.getWidth() / 5, h = b.getHeight() / 3;
+    Sprite s =
+        new Sprite(
+            0,
+            0,
+            enemy ? -300 : 0,
+            enemy ? 0 : 100,
+            new Rect(enemy ? 4 * w : 0, 0, enemy ? 5 * w : w, h),
+            b);
+    if (enemy) {
+      for (int row = 0; row &lt; 3; row++)
+        for (int col = 4; col &gt;= 0; col--) {
+          if ((row == 0 &amp;&amp; col == 4) || (row == 2 &amp;&amp; col == 0)) continue;
+          s.addFrame(new Rect(col * w, row * h, (col + 1) * w, (row + 1) * h));
+        }
+    } else {
+      for (int row = 0; row &lt; 3; row++)
+        for (int col = 0; col &lt; 4; col++) {
+          if ((row == 0 &amp;&amp; col == 0) || (row == 2 &amp;&amp; col == 3)) continue;
+          s.addFrame(new Rect(col * w, row * h, (col + 1) * w, (row + 1) * h));
+        }
+    }
+    return s;
+  }
+
+  private void initialize() {
+    player = bird(R.drawable.player, false);
+    player.setX(10);
+    player.setY(Math.max(0, (height - player.getFrameHeight()) / 2.0));
+    enemies.clear();
+    for (int i = 0; i &lt; 3; i++) {
+      Sprite s = bird(R.drawable.enemy, true);
+      enemies.add(s);
+      respawn(s);
+      s.setX(s.getX() + i * 250);
+    }
+    Bitmap b = Bitmap.createBitmap(72, 72, Bitmap.Config.ARGB_8888);
+    Canvas c = new Canvas(b);
+    Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    p.setColor(Color.YELLOW);
+    c.drawCircle(36, 36, 32, p);
+    p.setColor(Color.WHITE);
+    p.setStrokeWidth(6);
+    c.drawLine(20, 36, 52, 36, p);
+    c.drawLine(36, 20, 36, 52, p);
+    bonus = new Sprite(width + 400, height / 2.0, -160, 0, new Rect(0, 0, 72, 72), b);
+    initialized = true;
+  }
+
+  private void respawn(Sprite s) {
+    s.setX(width + 100 + random.nextInt(500));
+    s.setY(random.nextDouble() * Math.max(1, height - s.getFrameHeight()));
+    s.setVx(-(300 + 60 * (level - 1)));
+  }
+
+  public void setHostPaused(boolean value) {
+    synchronized (state) {
+      hostPaused = value;
+    }
+  }
+
+  @Override
+  public void surfaceCreated(SurfaceHolder holder) {
+    if (running) return;
+    running = true;
+    thread = new Thread(this, &quot;FunnyBirds-render&quot;);
+    thread.start();
+  }
+
+  @Override
+  public void surfaceChanged(SurfaceHolder h, int format, int w, int v) {
+    synchronized (state) {
+      width = w;
+      height = v;
+    }
+  }
+
+  @Override
+  public void surfaceDestroyed(SurfaceHolder holder) {
+    running = false;
+    Thread t = thread;
+    boolean interrupted = false;
+    if (t != null) {
+      t.interrupt();
+      while (t.isAlive()) {
+        try {
+          t.join();
+        } catch (InterruptedException ex) {
+          interrupted = true;
+        }
+      }
+    }
+    thread = null;
+    if (interrupted) Thread.currentThread().interrupt();
+  }
+
+  @Override
+  public void run() {
+    long previous = SystemClock.uptimeMillis();
+    while (running) {
+      long start = SystemClock.uptimeMillis();
+      int dt = (int) Math.min(50, start - previous);
+      previous = start;
+      Canvas c = null;
+      try {
+        c = getHolder().lockCanvas();
+        if (c != null) {
+          synchronized (state) {
+            width = c.getWidth();
+            height = c.getHeight();
+            if (!initialized) initialize();
+            if (!paused &amp;&amp; !hostPaused &amp;&amp; !gameOver) update(dt);
+            render(c);
+          }
+        }
+      } finally {
+        if (c != null) getHolder().unlockCanvasAndPost(c);
+      }
+      long wait = 16 - (SystemClock.uptimeMillis() - start);
+      if (wait &gt; 0)
+        try {
+          Thread.sleep(wait);
+        } catch (InterruptedException ex) {
+          if (!running) break;
+        }
+    }
+  }
+
+  private void thresholds() {
+    if (points &lt;= -100) gameOver = true;
+    else if (points &gt;= 100) {
+      points = 0;
+      level++;
+      for (Sprite e : enemies) e.setVx(-(300 + 60 * (level - 1)));
+    }
+  }
+
+  private void update(int dt) {
+    player.update(dt);
+    double maxY = Math.max(0, height - player.getFrameHeight());
+    if (player.getY() &gt; maxY) {
+      player.setY(maxY);
+      player.setVy(-Math.abs(player.getVy()));
+      points--;
+    } else if (player.getY() &lt; 0) {
+      player.setY(0);
+      player.setVy(Math.abs(player.getVy()));
+      points--;
+    }
+    for (Sprite e : enemies) {
+      e.update(dt);
+      if (e.intersect(player)) {
+        points -= 40;
+        respawn(e);
+      } else if (e.getX() &lt; -e.getFrameWidth()) {
+        points += 10;
+        respawn(e);
+      }
+    }
+    bonus.update(dt);
+    if (bonus.intersect(player)) {
+      points += 25;
+      resetBonus();
+    } else if (bonus.getX() &lt; -bonus.getFrameWidth()) resetBonus();
+    thresholds();
+  }
+
+  private void resetBonus() {
+    bonus.setX(width + 300 + random.nextInt(500));
+    bonus.setY(random.nextDouble() * Math.max(1, height - 72));
+  }
+
+  private void render(Canvas c) {
+    c.drawColor(Color.rgb(127, 199, 255));
+    player.draw(c);
+    for (Sprite e : enemies) e.draw(c);
+    bonus.draw(c);
+    paint.setColor(Color.rgb(20, 35, 60));
+    paint.setTextSize(30);
+    paint.setTextAlign(Paint.Align.LEFT);
+    c.drawText(&quot;Очки: &quot; + points + &quot;  Уровень: &quot; + level, 16, 48, paint);
+    c.drawText(&quot;Пауза / пуск&quot;, Math.max(16, width - 220), 92, paint);
+    if (paused || hostPaused || gameOver) {
+      paint.setTextAlign(Paint.Align.CENTER);
+      paint.setTextSize(38);
+      c.drawText(gameOver ? &quot;Игра окончена&quot; : &quot;Пауза&quot;, width / 2f, height / 2f, paint);
+      if (gameOver) {
+        paint.setTextSize(24);
+        c.drawText(&quot;Нажмите для новой игры&quot;, width / 2f, height / 2f + 45, paint);
+      }
+    }
+  }
+
+  @Override
+  public boolean onTouchEvent(MotionEvent event) {
+    if (event.getAction() != MotionEvent.ACTION_DOWN) return true;
+    synchronized (state) {
+      if (!initialized) return true;
+      if (gameOver) {
+        points = 0;
+        level = 1;
+        gameOver = false;
+        paused = false;
+        initialize();
+        return true;
+      }
+      if (event.getY() &lt; 110 &amp;&amp; event.getX() &gt; width - 240) {
+        paused = !paused;
+        return true;
+      }
+      if (paused || hostPaused) return true;
+      for (Sprite e : enemies)
+        if (e.getBoundingBoxRect().contains((int) event.getX(), (int) event.getY())) {
+          points += 10;
+          respawn(e);
+          thresholds();
+          return true;
+        }
+      player.setVy(event.getY() &lt; player.getY() + player.getFrameHeight() / 2.0 ? -100 : 100);
+      points--;
+      thresholds();
+    }
+    return true;
+  }
+}</code></pre></div></details><details id="m3-18" data-module="3"><summary><span>М3 · №18</span>Запуск потока SurfaceView <small class="tag">Теория</small></summary><div class="body"><p class="note">b — surfaceCreated(SurfaceHolder holder). Поток создаёт и запускает приложение; сам SurfaceView его не выдаёт.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-19" data-module="3"><summary><span>М3 · №19</span>FunnyBirds с SurfaceView <small class="tag">Android</small></summary><div class="body"><p class="note">Решено совместно с №16: SurfaceView, поток в surfaceCreated, завершение в surfaceDestroyed, lockCanvas/unlockCanvasAndPost и синхронизация ввода. Вариант переносится в учебный проект с заменой GameView.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/GameView.java">android-project/app/src/main/java/ru/samsung/itschool/mdev/funnybirds/GameView.java</a><button class="copy">Копировать</button></div><pre><code>package ru.samsung.itschool.mdev.funnybirds;
+
+import android.content.Context;
+import android.graphics.*;
+import android.os.SystemClock;
+import android.view.*;
+import java.util.*;
+
+public class GameView extends SurfaceView implements SurfaceHolder.Callback, Runnable {
+  private final Object state = new Object();
+  private volatile boolean running;
+  private Thread thread;
+  private boolean paused, hostPaused, gameOver, initialized;
+  private int points, level = 1, width, height;
+  private Sprite player, bonus;
+  private final ArrayList&lt;Sprite&gt; enemies = new ArrayList&lt;&gt;();
+  private final Random random = new Random();
+  private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+  public GameView(Context context) {
+    super(context);
+    getHolder().addCallback(this);
+    setFocusable(true);
+  }
+
+  private Sprite bird(int resource, boolean enemy) {
+    Bitmap b = BitmapFactory.decodeResource(getResources(), resource);
+    int w = b.getWidth() / 5, h = b.getHeight() / 3;
+    Sprite s =
+        new Sprite(
+            0,
+            0,
+            enemy ? -300 : 0,
+            enemy ? 0 : 100,
+            new Rect(enemy ? 4 * w : 0, 0, enemy ? 5 * w : w, h),
+            b);
+    if (enemy) {
+      for (int row = 0; row &lt; 3; row++)
+        for (int col = 4; col &gt;= 0; col--) {
+          if ((row == 0 &amp;&amp; col == 4) || (row == 2 &amp;&amp; col == 0)) continue;
+          s.addFrame(new Rect(col * w, row * h, (col + 1) * w, (row + 1) * h));
+        }
+    } else {
+      for (int row = 0; row &lt; 3; row++)
+        for (int col = 0; col &lt; 4; col++) {
+          if ((row == 0 &amp;&amp; col == 0) || (row == 2 &amp;&amp; col == 3)) continue;
+          s.addFrame(new Rect(col * w, row * h, (col + 1) * w, (row + 1) * h));
+        }
+    }
+    return s;
+  }
+
+  private void initialize() {
+    player = bird(R.drawable.player, false);
+    player.setX(10);
+    player.setY(Math.max(0, (height - player.getFrameHeight()) / 2.0));
+    enemies.clear();
+    for (int i = 0; i &lt; 3; i++) {
+      Sprite s = bird(R.drawable.enemy, true);
+      enemies.add(s);
+      respawn(s);
+      s.setX(s.getX() + i * 250);
+    }
+    Bitmap b = Bitmap.createBitmap(72, 72, Bitmap.Config.ARGB_8888);
+    Canvas c = new Canvas(b);
+    Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+    p.setColor(Color.YELLOW);
+    c.drawCircle(36, 36, 32, p);
+    p.setColor(Color.WHITE);
+    p.setStrokeWidth(6);
+    c.drawLine(20, 36, 52, 36, p);
+    c.drawLine(36, 20, 36, 52, p);
+    bonus = new Sprite(width + 400, height / 2.0, -160, 0, new Rect(0, 0, 72, 72), b);
+    initialized = true;
+  }
+
+  private void respawn(Sprite s) {
+    s.setX(width + 100 + random.nextInt(500));
+    s.setY(random.nextDouble() * Math.max(1, height - s.getFrameHeight()));
+    s.setVx(-(300 + 60 * (level - 1)));
+  }
+
+  public void setHostPaused(boolean value) {
+    synchronized (state) {
+      hostPaused = value;
+    }
+  }
+
+  @Override
+  public void surfaceCreated(SurfaceHolder holder) {
+    if (running) return;
+    running = true;
+    thread = new Thread(this, &quot;FunnyBirds-render&quot;);
+    thread.start();
+  }
+
+  @Override
+  public void surfaceChanged(SurfaceHolder h, int format, int w, int v) {
+    synchronized (state) {
+      width = w;
+      height = v;
+    }
+  }
+
+  @Override
+  public void surfaceDestroyed(SurfaceHolder holder) {
+    running = false;
+    Thread t = thread;
+    boolean interrupted = false;
+    if (t != null) {
+      t.interrupt();
+      while (t.isAlive()) {
+        try {
+          t.join();
+        } catch (InterruptedException ex) {
+          interrupted = true;
+        }
+      }
+    }
+    thread = null;
+    if (interrupted) Thread.currentThread().interrupt();
+  }
+
+  @Override
+  public void run() {
+    long previous = SystemClock.uptimeMillis();
+    while (running) {
+      long start = SystemClock.uptimeMillis();
+      int dt = (int) Math.min(50, start - previous);
+      previous = start;
+      Canvas c = null;
+      try {
+        c = getHolder().lockCanvas();
+        if (c != null) {
+          synchronized (state) {
+            width = c.getWidth();
+            height = c.getHeight();
+            if (!initialized) initialize();
+            if (!paused &amp;&amp; !hostPaused &amp;&amp; !gameOver) update(dt);
+            render(c);
+          }
+        }
+      } finally {
+        if (c != null) getHolder().unlockCanvasAndPost(c);
+      }
+      long wait = 16 - (SystemClock.uptimeMillis() - start);
+      if (wait &gt; 0)
+        try {
+          Thread.sleep(wait);
+        } catch (InterruptedException ex) {
+          if (!running) break;
+        }
+    }
+  }
+
+  private void thresholds() {
+    if (points &lt;= -100) gameOver = true;
+    else if (points &gt;= 100) {
+      points = 0;
+      level++;
+      for (Sprite e : enemies) e.setVx(-(300 + 60 * (level - 1)));
+    }
+  }
+
+  private void update(int dt) {
+    player.update(dt);
+    double maxY = Math.max(0, height - player.getFrameHeight());
+    if (player.getY() &gt; maxY) {
+      player.setY(maxY);
+      player.setVy(-Math.abs(player.getVy()));
+      points--;
+    } else if (player.getY() &lt; 0) {
+      player.setY(0);
+      player.setVy(Math.abs(player.getVy()));
+      points--;
+    }
+    for (Sprite e : enemies) {
+      e.update(dt);
+      if (e.intersect(player)) {
+        points -= 40;
+        respawn(e);
+      } else if (e.getX() &lt; -e.getFrameWidth()) {
+        points += 10;
+        respawn(e);
+      }
+    }
+    bonus.update(dt);
+    if (bonus.intersect(player)) {
+      points += 25;
+      resetBonus();
+    } else if (bonus.getX() &lt; -bonus.getFrameWidth()) resetBonus();
+    thresholds();
+  }
+
+  private void resetBonus() {
+    bonus.setX(width + 300 + random.nextInt(500));
+    bonus.setY(random.nextDouble() * Math.max(1, height - 72));
+  }
+
+  private void render(Canvas c) {
+    c.drawColor(Color.rgb(127, 199, 255));
+    player.draw(c);
+    for (Sprite e : enemies) e.draw(c);
+    bonus.draw(c);
+    paint.setColor(Color.rgb(20, 35, 60));
+    paint.setTextSize(30);
+    paint.setTextAlign(Paint.Align.LEFT);
+    c.drawText(&quot;Очки: &quot; + points + &quot;  Уровень: &quot; + level, 16, 48, paint);
+    c.drawText(&quot;Пауза / пуск&quot;, Math.max(16, width - 220), 92, paint);
+    if (paused || hostPaused || gameOver) {
+      paint.setTextAlign(Paint.Align.CENTER);
+      paint.setTextSize(38);
+      c.drawText(gameOver ? &quot;Игра окончена&quot; : &quot;Пауза&quot;, width / 2f, height / 2f, paint);
+      if (gameOver) {
+        paint.setTextSize(24);
+        c.drawText(&quot;Нажмите для новой игры&quot;, width / 2f, height / 2f + 45, paint);
+      }
+    }
+  }
+
+  @Override
+  public boolean onTouchEvent(MotionEvent event) {
+    if (event.getAction() != MotionEvent.ACTION_DOWN) return true;
+    synchronized (state) {
+      if (!initialized) return true;
+      if (gameOver) {
+        points = 0;
+        level = 1;
+        gameOver = false;
+        paused = false;
+        initialize();
+        return true;
+      }
+      if (event.getY() &lt; 110 &amp;&amp; event.getX() &gt; width - 240) {
+        paused = !paused;
+        return true;
+      }
+      if (paused || hostPaused) return true;
+      for (Sprite e : enemies)
+        if (e.getBoundingBoxRect().contains((int) event.getX(), (int) event.getY())) {
+          points += 10;
+          respawn(e);
+          thresholds();
+          return true;
+        }
+      player.setVy(event.getY() &lt; player.getY() + player.getFrameHeight() / 2.0 ? -100 : 100);
+      points--;
+      thresholds();
+    }
+    return true;
+  }
+}</code></pre></div></details><details id="m3-20" data-module="3"><summary><span>М3 · №20</span>UML Person, Student, Teacher <small class="tag">Теория</small></summary><div class="body"><p class="note">c, d. Минус означает private, решётка — protected; Person является базовым классом Teacher и Student.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-21" data-module="3"><summary><span>М3 · №21</span>Archer <small class="tag">Java</small></summary><div class="body"><p class="note">Только новые поля и переопределение attack; остальные члены наследуются.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-21/Archer.java">module-3/task-21/Archer.java</a><button class="copy">Копировать</button></div><pre><code>public class Archer extends Combat {
+  private int distance;
+  private double bow;
+
+  @Override
+  public void attack() {}
+}</code></pre></div></details><details id="m3-22" data-module="3"><summary><span>М3 · №22</span>Исключения при чтении файла <small class="tag">Теория</small></summary><div class="body"><p class="note">c, d, e. Исходный код без обработки или throws IOException не компилируется. Последнее сообщение может не появиться, если исключение прервёт выполнение.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-23" data-module="3"><summary><span>М3 · №23</span>FileNotFoundException <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Пример для обычной файловой системы: чтение файла в несуществующем каталоге вызывает FileNotFoundException, которое здесь перехватывается.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-23/answer.txt">module-3/task-23/answer.txt</a><button class="copy">Копировать</button></div><pre><code>try {
+    java.io.File missing = new java.io.File(&quot;missing-&quot; + java.util.UUID.randomUUID(), &quot;file.txt&quot;);
+    new java.io.FileInputStream(missing);
+} catch (java.io.FileNotFoundException ex) {
+    System.out.println(ex.getClass().getSimpleName());
+}</code></pre></div></details><details id="m3-24" data-module="3"><summary><span>М3 · №24</span>Logcat <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Вставить фрагмент в соответствующий класс Android-проекта.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-24/answer.txt">module-3/task-24/answer.txt</a><button class="copy">Копировать</button></div><pre><code>Log.i(&quot;INFO&quot;, &quot;info&quot;);</code></pre></div></details><details id="m3-25" data-module="3"><summary><span>М3 · №25</span>getDiscont <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Соблюдено именно целочисленное деление из условия. Например, 80/100=0 и метод вернёт 100, а не 20; математически обычная скидка считалась бы иначе. При price=0 возникает ArithmeticException.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-25/answer.txt">module-3/task-25/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public static int getDiscont(int newPrice,int price) throws ArithmeticException {
+    return 100*(1-newPrice/price);
+}</code></pre></div></details><details id="m3-26" data-module="3"><summary><span>М3 · №26</span>Два PrintWriter <small class="tag">Теория</small></summary><div class="body"><p class="note">c — один файл Hi.txt с текстом Hi (при доступном для записи пути). Внутренний PrintWriter открывает файл, внешний оборачивает Writer.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-27" data-module="3"><summary><span>М3 · №27</span>Количество слов в файле <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Импорты java.util.Scanner и java.io.File. Scanner явно предписан условием, несмотря на его отсутствие в перечне. При неожиданной ошибке печатается сообщение и возвращается -1; на гарантированно существующем читаемом файле — число слов.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-27/answer.txt">module-3/task-27/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public int wordCount(String fileName) {
+    int count=0;
+    try (Scanner in=new Scanner(new File(fileName))) {
+        while(in.hasNext()){in.next();count++;}
+    } catch (Exception ex) {System.out.println(ex.getMessage());return -1;}
+    return count;
+}</code></pre></div></details><details id="m3-28" data-module="3"><summary><span>М3 · №28</span>Жизненный цикл фрагмента <small class="tag">Теория</small></summary><div class="body"><p class="note">Не видим → onStop. Отвязывается от Activity → onDetach. Теряет активное взаимодействие → onPause. Уничтожается дерево представлений → onDestroyView. Уничтожается экземпляр фрагмента → onDestroy.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-29" data-module="3"><summary><span>М3 · №29</span>Внутренний класс <small class="tag">Теория</small></summary><div class="body"><p class="note">a — отсутствует экземпляр внешнего класса. Исправление: new A().new B(); либо сделать B статическим вложенным классом.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-30" data-module="3"><summary><span>М3 · №30</span>Hello каждые две секунды <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Пропуски: final, new, void, run, textView, postDelayed, handler; номера 1,5,9,3,8,4,6. В оригинальном шаблоне append(&quot;Hello&quot;) без переноса; для отдельной строки добавлен 
+. В onDestroy нужно вызвать handler.removeCallbacks(r); для этого handler/r должны быть полями Activity.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-30/answer.txt">module-3/task-30/answer.txt</a><button class="copy">Копировать</button></div><pre><code>final Handler handler=new Handler(Looper.getMainLooper());
+final TextView textView=findViewById(R.id.textView);
+final Runnable r=new Runnable(){
+    @Override public void run(){textView.append(&quot;Hello\n&quot;);handler.postDelayed(this,2000);}
+};
+handler.postDelayed(r,2000);</code></pre></div></details><details id="m3-31" data-module="3"><summary><span>М3 · №31</span>Методы потоков <small class="tag">Теория</small></summary><div class="body"><p class="note">start — запустить новый поток; notify — разбудить один поток, ожидающий этот монитор; join — ждать завершения указанного потока; sleep — приостановить текущий поток на заданное время.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-32" data-module="3"><summary><span>М3 · №32</span>Поток Answer <small class="tag">Java</small></summary><div class="body"><p class="note">При прерывании восстанавливается флаг и выполнение завершается.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-32/Answer.java">module-3/task-32/Answer.java</a><button class="copy">Копировать</button></div><pre><code>class Answer extends Thread {
+  @Override
+  public void run() {
+    for (int i = 0; i &lt; 10; i++) {
+      System.out.print(i);
+      System.out.flush();
+      try {
+        Thread.sleep(50);
+      } catch (InterruptedException ex) {
+        Thread.currentThread().interrupt();
+        return;
+      }
+    }
+  }
+}</code></pre></div></details><details id="m3-33" data-module="3"><summary><span>М3 · №33</span>Пять прямоугольников <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Пропуски исходного шаблона: Paint, FILL, getWidth, 5, 0, stepY, randomColor, y, x + stepX, stepX. В шаблоне целочисленный шаг может дать шестой прямоугольник или нулевой шаг. Приведён исправленный метод с ровно пятью итерациями.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-33/answer.txt">module-3/task-33/answer.txt</a><button class="copy">Копировать</button></div><pre><code>@Override protected void onDraw(Canvas canvas) {
+ super.onDraw(canvas);
+ Paint paint=new Paint();paint.setStyle(Paint.Style.FILL);
+ int[] colors={Color.RED,Color.BLUE,Color.GREEN,Color.BLACK,Color.YELLOW,Color.WHITE};
+ Random random=new Random();
+ for(int i=0;i&lt;5;i++){
+  paint.setColor(colors[random.nextInt(colors.length)]);
+  canvas.drawRect(i*getWidth()/5f,i*getHeight()/5f,
+      (i+1)*getWidth()/5f,(i+1)*getHeight()/5f,paint);
+ }
+}</code></pre></div></details><details id="m3-34" data-module="3"><summary><span>М3 · №34</span>Callback поверхности <small class="tag">Теория</small></summary><div class="body"><p class="note">surfaceCreated — поверхность создана; surfaceChanged — изменились формат или размеры; surfaceDestroyed — поверхность будет уничтожена, нужно остановить рисование.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-35" data-module="3"><summary><span>М3 · №35</span>Синхронизация и wait <small class="tag">Теория</small></summary><div class="body"><p class="note">a, d, f. synchronized — охраняемый участок; wait() может выбросить InterruptedException. В реальном коде wait вызывают в цикле проверки условия из-за ложных пробуждений.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-36" data-module="3"><summary><span>М3 · №36</span>Обработка исключения <small class="tag">Теория</small></summary><div class="body"><p class="note">Пропуски по порядку: try, catch, finally.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-37" data-module="3"><summary><span>М3 · №37</span>Категории Log <small class="tag">Теория</small></summary><div class="body"><p class="note">Log.i — информация; Log.w — предупреждения; Log.d — отладка; Log.e — ошибки.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-38" data-module="3"><summary><span>М3 · №38</span>Деление на ноль <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Фрагмент намеренно выбрасывает ArithmeticException во время выполнения.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-38/answer.txt">module-3/task-38/answer.txt</a><button class="copy">Копировать</button></div><pre><code>int zero=0;
+System.out.println(1/zero);</code></pre></div></details><details id="m3-39" data-module="3"><summary><span>М3 · №39</span>Методы File <small class="tag">Теория</small></summary><div class="body"><p class="note">length — размер файла в байтах; isFile — существует обычный файл; lastModified — время последнего изменения; getParent — путь родительского каталога (или null).</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-40" data-module="3"><summary><span>М3 · №40</span>Построчный вывод файла <small class="tag">Фрагмент</small></summary><div class="body"><p class="note">Нужны импорты java.util.Scanner и java.io.File. hasNextLine сохраняет в выводе пустые строки.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p><div class="filebar"><a href="java-solutions/module-3/task-40/answer.txt">module-3/task-40/answer.txt</a><button class="copy">Копировать</button></div><pre><code>public void printFile(String fileName) {
+ try (Scanner in=new Scanner(new File(fileName))) {
+  while(in.hasNextLine())System.out.println(in.nextLine());
+ } catch(Exception ex){System.out.println(ex.getMessage());}
+}</code></pre></div></details><details id="m3-41" data-module="3"><summary><span>М3 · №41</span>Создание фрагмента <small class="tag">Теория</small></summary><div class="body"><p class="note">После перехода к возобновлённому состоянию → onResume; становится видимым → onStart; после onCreate Activity → onActivityCreated; прикрепление → onAttach; создание UI → onCreateView. Это схема старого API из задания.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><details id="m3-42" data-module="3"><summary><span>М3 · №42</span>Статический вложенный класс <small class="tag">Теория</small></summary><div class="body"><p class="note">a — ожидаемый вариант. Точнее: нет неявного доступа к нестатическим членам внешнего экземпляра; через явно переданную ссылку такой доступ возможен.</p><p class="source">Источник: Модуль 1 18-42.pdf (внутри: модуль 3)</p></div></details><footer>Справочные сведения сверены с <a href="https://developer.android.com/reference/android/app/Service">Android Service</a>, <a href="https://developer.android.com/reference/android/app/Fragment">Fragment</a>, <a href="https://developer.android.com/reference/android/os/AsyncTask">AsyncTask</a> и <a href="https://developer.android.com/reference/android/view/SurfaceHolder">SurfaceHolder</a>. Игра использует ресурсы <a href="https://github.com/myitschool-book/3.7.6.1_funnybirds">учебного FunnyBirds</a>. Полные указания — в README.</footer></main><script>const cards=[...document.querySelectorAll('details')],q=document.querySelector('#q'),m=document.querySelector('#module');function filter(){let terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),n=0;cards.forEach(c=>{let ok=(!m.value||c.dataset.module===m.value)&&terms.every(t=>c.textContent.toLowerCase().includes(t));c.classList.toggle('hidden',!ok);if(ok)n++;});document.querySelector('#count').textContent='Показано: '+n+' из 192';if(terms.length&&n<=8)cards.filter(c=>!c.classList.contains('hidden')).forEach(c=>c.open=true);}q.addEventListener('input',filter);m.addEventListener('change',filter);document.querySelector('#expand').onclick=()=>cards.filter(c=>!c.classList.contains('hidden')).forEach(c=>c.open=true);document.querySelector('#collapse').onclick=()=>cards.forEach(c=>c.open=false);document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{let text=b.closest('.body').querySelector('code').textContent;try{await navigator.clipboard.writeText(text);}catch(e){let t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();}b.textContent='Скопировано';setTimeout(()=>b.textContent='Копировать',1600);});window.addEventListener('beforeprint',()=>cards.forEach(c=>{c.dataset.wasOpen=c.open;c.open=true;}));window.addEventListener('afterprint',()=>cards.forEach(c=>c.open=c.dataset.wasOpen==='true'));filter();</script></html>

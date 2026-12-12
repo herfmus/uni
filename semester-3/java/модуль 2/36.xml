@@ -1,0 +1,6 @@
+<school>
+    <number> 47 </number>
+	<class>
+        <teacher name="Ivanov I.I."/>
+    </class>
+</school>
